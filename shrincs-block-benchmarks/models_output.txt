@@ -1,0 +1,130 @@
+== stateless verify compression distribution ==
+S(c): min 45 max 510 mean 267.12
+T: mean 1577.6 sd 67.6 min 467 max 2792
+  q0.5: 1577
+  q0.9: 1667
+  q0.99: 1742
+  q0.999: 1787
+  q0.9999: 1832
+  P(T>=1800) = 8.563e-04
+  P(T>=2000) = 4.341e-12
+  P(T>=2200) = 1.136e-26
+  P(T>=2400) = 5.700e-50
+  P(T>=2600) = 7.051e-93
+  P(T>=2792) = 2.192e-193
+valid-sig grinding (per-attempt cost = full sign, spec avg):
+  1 CPU-hour @10M comp/s: attempts=2.109e+04  E[max T]=1850
+  1 GPU-hour @1 comp/ns: attempts=2.109e+06  E[max T]=1906
+  1 GPU-day @1 comp/ns: attempts=5.061e+07  E[max T]=1938
+  2^50 comps: attempts=6.595e+08  E[max T]=1961
+invalid-sig grinding (per-layer independent; attempt ~17 comps FORS / ~300 comps XMSS layer):
+  1e9 comps: attempts/layer=3.333e+06  E[max S]/layer=397  E[T]=2228
+  1e12 comps: attempts/layer=3.333e+09  E[max S]/layer=421  E[T]=2349
+  1 GPU-hour 3.6e12: attempts/layer=1.200e+10  E[max S]/layer=424  E[T]=2364
+
+== payment sizes ==
+  taproot: 616 WU (154.00 vB), 205 serialized B
+  sf548: 1187 WU (296.75 vB), 776 serialized B
+  sf612_d5: 1251 WU (312.75 vB), 840 serialized B
+  sf4619: 5258 WU (1314.50 vB), 4847 serialized B
+  sl5777: 6416 WU (1604.00 vB), 6005 serialized B
+
+== bigger blocks ==
+W=4M all_stateful548    pays=  3369 tps= 5.62 blockMB=  2.61 GB/yr=  137.5 MB/mo= 11459 valid_mean=0.12s valid_worst=0.25s dl@25Mbps=0.8s sync1yr@100Mbps=3.1h
+W=4M all_stateless      pays=   623 tps= 1.04 blockMB=  3.74 GB/yr=  196.8 MB/mo= 16398 valid_mean=0.14s valid_worst=0.25s dl@25Mbps=1.2s sync1yr@100Mbps=4.4h
+W=4M 50/50              pays=  1052 tps= 1.75 blockMB=  3.57 GB/yr=  187.6 MB/mo= 15634 valid_mean=0.14s valid_worst=0.25s dl@25Mbps=1.1s sync1yr@100Mbps=4.2h
+W=8M all_stateful548    pays=  6739 tps=11.23 blockMB=  5.23 GB/yr=  275.1 MB/mo= 22921 valid_mean=0.24s valid_worst=0.50s dl@25Mbps=1.7s sync1yr@100Mbps=6.1h
+W=8M all_stateless      pays=  1246 tps= 2.08 blockMB=  7.48 GB/yr=  393.5 MB/mo= 32795 valid_mean=0.28s valid_worst=0.49s dl@25Mbps=2.4s sync1yr@100Mbps=8.7h
+W=8M 50/50              pays=  2104 tps= 3.51 blockMB=  7.13 GB/yr=  375.2 MB/mo= 31267 valid_mean=0.27s valid_worst=0.49s dl@25Mbps=2.3s sync1yr@100Mbps=8.3h
+W=42M all_stateful548    pays= 35383 tps=58.97 blockMB= 27.46 GB/yr= 1444.1 MB/mo=120345 valid_mean=1.25s valid_worst=2.62s dl@25Mbps=8.8s sync1yr@100Mbps=32.1h
+W=42M all_stateless      pays=  6546 tps=10.91 blockMB= 39.31 GB/yr= 2067.5 MB/mo=172291 valid_mean=1.47s valid_worst=2.59s dl@25Mbps=12.6s sync1yr@100Mbps=45.9h
+W=42M 50/50              pays= 11048 tps=18.41 blockMB= 37.46 GB/yr= 1970.2 MB/mo=164180 valid_mean=1.43s valid_worst=2.59s dl@25Mbps=12.0s sync1yr@100Mbps=43.8h
+
+today taproot payments/block=6493
+  all_stateful548: WU to restore = 7.71M
+  all_stateless: WU to restore = 41.66M
+  50/50: WU to restore = 24.68M
+  sf4619: 34.14M
+
+== validation DoS frontier (per-WU) ==
+  W=4M: max Schnorr checks by BIP342 budget ~80000, serial time 5.0s
+  W=8M: max Schnorr checks by BIP342 budget ~160000, serial time 10.0s
+  W=42M: max Schnorr checks by BIP342 budget ~840000, serial time 52.7s
+  Schnorr: 1255 ns/WU at budget bound (50 WU/sig)
+  SHRINCS sf548: 29.7 ns/WU (whole-tx weight); per sig-byte 64.3 ns/B
+  SHRINCS sl max: 61.6 ns/WU; per sig-byte 68.4 ns/B
+  SHRINCS sl mean: 34.9 ns/WU
+  Schnorr per sig-byte: 981 ns/B
+  kappa sha-ni (parse+verify/comp): 624; portable: 135
+  per-byte ratio sf sha-ni: 15.2x; sl-max: 14.3x
+  per-byte ratio sf portable: 4.2x; sl-max portable: 4.0x
+  6x threshold kappa for sf548: > 179
+  6x threshold kappa for sf4619: > 42
+  6x threshold kappa for sl-max: > 186
+  6x threshold kappa for sl-mean: > 105
+
+== intervals ==
+pooled stale rate 2024-26: 0.127% -> tau_eff=0.77s
+  T=600s tau_obs            stale=0.13%  races/yr=67
+  T=600s tau=2.5s(p90 KIT)  stale=0.42%  races/yr=219
+  T=600s tau=5s(stress)     stale=0.83%  races/yr=436
+  T=300s tau_obs            stale=0.25%  races/yr=268
+  T=300s tau=2.5s(p90 KIT)  stale=0.83%  races/yr=873
+  T=300s tau=5s(stress)     stale=1.65%  races/yr=1739
+  T=120s tau_obs            stale=0.64%  races/yr=1671
+  T=120s tau=2.5s(p90 KIT)  stale=2.06%  races/yr=5422
+  T=120s tau=5s(stress)     stale=4.08%  races/yr=10732
+  T= 60s tau_obs            stale=1.27%  races/yr=6664
+  T= 60s tau=2.5s(p90 KIT)  stale=4.08%  races/yr=21465
+  T= 60s tau=5s(stress)     stale=8.00%  races/yr=42053
+  T=600s selfish threshold gamma=0.5: 24.98% (tau_obs), 24.84% (tau=5s); gamma=0: 33.31%
+  T=300s selfish threshold gamma=0.5: 24.95% (tau_obs), 24.69% (tau=5s); gamma=0: 33.28%
+  T=120s selfish threshold gamma=0.5: 24.88% (tau_obs), 24.23% (tau=5s); gamma=0: 33.19%
+  T= 60s selfish threshold gamma=0.5: 24.76% (tau_obs), 23.47% (tau=5s); gamma=0: 33.05%
+  T=600 pool h=1%: stale=0.25% vs small-miner 0.25% -> revenue factor 1.0001 (+0.01pp relative)
+  T=600 pool h=5%: stale=0.22% vs small-miner 0.25% -> revenue factor 1.0003 (+0.03pp relative)
+  T=600 pool h=20%: stale=0.15% vs small-miner 0.25% -> revenue factor 1.0011 (+0.11pp relative)
+  T=600 pool h=40%: stale=0.07% vs small-miner 0.25% -> revenue factor 1.0018 (+0.18pp relative)
+  T=60 pool h=1%: stale=2.47% vs small-miner 2.53% -> revenue factor 1.0006 (+0.06pp relative)
+  T=60 pool h=5%: stale=2.23% vs small-miner 2.53% -> revenue factor 1.0031 (+0.31pp relative)
+  T=60 pool h=20%: stale=1.46% vs small-miner 2.53% -> revenue factor 1.0110 (+1.10pp relative)
+  T=60 pool h=40%: stale=0.73% vs small-miner 2.53% -> revenue factor 1.0185 (+1.85pp relative)
+  T=600s blocks/yr=52596 headers=4.2 MB/yr; full 4M blocks (sf mix ~3.26MB) -> 171 GB/yr
+  T=300s blocks/yr=105192 headers=8.4 MB/yr; full 4M blocks (sf mix ~3.26MB) -> 343 GB/yr
+  T=120s blocks/yr=262980 headers=21.0 MB/yr; full 4M blocks (sf mix ~3.26MB) -> 857 GB/yr
+  T= 60s blocks/yr=525960 headers=42.1 MB/yr; full 4M blocks (sf mix ~3.26MB) -> 1715 GB/yr
+
+== joint stale: tau(W,T) = tau0 + bytes/link + valid_time ==
+  W=4M all_stateful548    link=25Mbps tau=1.20s stale@600s=0.20% stale@60s=1.97%
+  W=4M all_stateful548    link=100Mbps tau=0.57s stale@600s=0.09% stale@60s=0.94%
+  W=4M all_stateless      link=25Mbps tau=1.57s stale@600s=0.26% stale@60s=2.58%
+  W=4M all_stateless      link=100Mbps tau=0.67s stale@600s=0.11% stale@60s=1.11%
+  W=4M 50/50              link=25Mbps tau=1.51s stale@600s=0.25% stale@60s=2.48%
+  W=4M 50/50              link=100Mbps tau=0.65s stale@600s=0.11% stale@60s=1.08%
+  W=8M all_stateful548    link=25Mbps tau=2.09s stale@600s=0.35% stale@60s=3.43%
+  W=8M all_stateful548    link=100Mbps tau=0.84s stale@600s=0.14% stale@60s=1.39%
+  W=8M all_stateless      link=25Mbps tau=2.83s stale@600s=0.47% stale@60s=4.61%
+  W=8M all_stateless      link=100Mbps tau=1.04s stale@600s=0.17% stale@60s=1.72%
+  W=8M 50/50              link=25Mbps tau=2.72s stale@600s=0.45% stale@60s=4.43%
+  W=8M 50/50              link=100Mbps tau=1.01s stale@600s=0.17% stale@60s=1.66%
+  W=42M all_stateful548    link=25Mbps tau=9.71s stale@600s=1.61% stale@60s=14.94%
+  W=42M all_stateful548    link=100Mbps tau=3.12s stale@600s=0.52% stale@60s=5.07%
+  W=42M all_stateless      link=25Mbps tau=13.61s stale@600s=2.24% stale@60s=20.30%
+  W=42M all_stateless      link=100Mbps tau=4.18s stale@600s=0.69% stale@60s=6.73%
+  W=42M 50/50              link=25Mbps tau=13.00s stale@600s=2.14% stale@60s=19.48%
+  W=42M 50/50              link=100Mbps tau=4.01s stale@600s=0.67% stale@60s=6.47%
+
+== on-spend Poisson ==
+  t= 21s T=600s next=96.56% second=99.94%
+  t= 21s T=300s next=93.24% second=99.77%
+  t= 21s T=120s next=83.95% second=98.64%
+  t= 21s T= 60s next=70.47% second=95.13%
+  t=292s T=600s next=61.47% second=91.38%
+  t=292s T=300s next=37.78% second=74.56%
+  t=292s T=120s next=8.77% second=30.13%
+  t=292s T= 60s next=0.77% second=4.52%
+  T for P_next(21s)<0.5: 30.3s ; for 292s: 421s
+  T for P_next(21s)<0.1: 9.1s ; for 292s: 127s
+  T for P_next(21s)<0.01: 4.6s ; for 292s: 63s
+  t=21+1s relay, T=60: next=69.3%
+  t=21+5s relay, T=60: next=64.8%

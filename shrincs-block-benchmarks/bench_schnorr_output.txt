@@ -1,0 +1,2 @@
+schnorr verify (parsed pubkey): 56515.3 ns/verify ok=200000
+schnorr parse+verify: 62540.8 ns/verify ok=200000

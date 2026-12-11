@@ -1,0 +1,16 @@
+=== OpenSSL SHA256_Transform (SHA-NI) ===
+stateful depth=1 (548B)                impl=sha-ni comps=255  35372.6 ns/verify  sink=d750
+stateful depth=5 (BXMSS d5)            impl=sha-ni comps=259  36520.8 ns/verify  sink=0374
+stateful depth=255 (4619B)             impl=sha-ni comps=509  73943.4 ns/verify  sink=42d2
+stateless c=0 x5 (min 467)             impl=sha-ni comps=467  64999.7 ns/verify  sink=292c
+stateless c=240 x5 (mean-ish)          impl=sha-ni comps=1592  223989.9 ns/verify  sink=5111
+stateless c=480 x5 (max 2792)          impl=sha-ni comps=2792  391953.1 ns/verify  sink=24c6
+single compression (dependent)         impl=sha-ni 100.47 ns/compression
+=== portable FIPS 180-4 ===
+stateful depth=1 (548B)                impl=portable comps=255  127438.5 ns/verify  sink=d750
+stateful depth=5 (BXMSS d5)            impl=portable comps=259  128212.5 ns/verify  sink=0374
+stateful depth=255 (4619B)             impl=portable comps=509  265631.7 ns/verify  sink=42d2
+stateless c=0 x5 (min 467)             impl=portable comps=467  243604.4 ns/verify  sink=292c
+stateless c=240 x5 (mean-ish)          impl=portable comps=1592  824493.5 ns/verify  sink=5111
+stateless c=480 x5 (max 2792)          impl=portable comps=2792  1405098.1 ns/verify  sink=24c6
+single compression (dependent)         impl=portable 451.52 ns/compression
