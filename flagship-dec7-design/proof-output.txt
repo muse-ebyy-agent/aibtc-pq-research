@@ -1,0 +1,54 @@
+=== 1. OUTPUT FORMAT: all three trees produce indistinguishable 34-byte scriptPubKeys ===
+T_compliant (ECC + PQC): scriptPubKey=5220f97dac284d521632530f81370ce1139f4d7982c7a8a564c3efc84a0da7c4d3ef len=34 root=f97dac284d521632...
+T_ecc_only (ECC + ECC): scriptPubKey=5220b4d53c730ce499c709347a7f571d24f306bae5923f6b8d507775bc86a6c323b9 len=34 root=b4d53c730ce499c7...
+T_fake_pqc (ECC + PQC-version OP_RETURN): scriptPubKey=5220260130601246b41100ca8d1f6a62668e3f441421c8f836c5c9aac3269211b459 len=34 root=260130601246b411...
+Recipient/consensus sees only OP_2 PUSH32 <root> (34 B). Leaf composition is NOT in the output.
+
+=== 2. PRE-DISABLE: ECC spend of the ECC-ONLY tree validates (real P-521 sig) ===
+T_ecc_only ECC spend pre-disable: ok=True (P-521 ECDSA verify OK)
+
+=== 3. POST-DISABLE: same spend fails; enumerate EVERY leaf of T_ecc_only ===
+T_ecc_only ECC spend post-disable: ok=False (leaf version 0xc4 DISABLED by soft fork / Tripwire)
+  leaf 0 version=0xc4: post-disable spend ok=False (leaf version 0xc4 DISABLED by soft fork / Tripwire)
+  leaf 1 version=0xc4: post-disable spend ok=False (leaf version 0xc4 DISABLED by soft fork / Tripwire)
+=> T_ecc_only has NO valid spend after ECC disable. UTXO permanently unspendable,
+   although its output was consensus-valid and spendable the day before.
+
+=== 4. FAKE-PQC tree: PQC leaf VERSION present, PQC path unusable ===
+T_fake_pqc ECC spend pre-disable: ok=True (P-521 ECDSA verify OK)
+T_fake_pqc PQC-version leaf spend (any stack): ok=False (script is OP_RETURN: execution fails unconditionally)
+T_fake_pqc ECC spend post-disable: ok=False (leaf version 0xc4 DISABLED by soft fork / Tripwire)
+=> A leaf-version presence check (even if consensus added one at spend time)
+   cannot distinguish this tree from T_compliant without executing the PQC leaf,
+   and cannot verify key ownership at all: a 48-byte SHRINCS pk is random-looking
+   bytes; a pk with no known secret is indistinguishable from a real one.
+
+=== 5. RECIPIENT VERIFICATION COST: tree disclosure vs 32-byte program ===
+T_compliant (ECC + PQC): full-tree disclosure = 123 B (versions+scripts) vs witness program = 32 B
+T_ecc_only (ECC + ECC): full-tree disclosure = 142 B (versions+scripts) vs witness program = 32 B
+T_fake_pqc (ECC + PQC-version OP_RETURN): full-tree disclosure = 74 B (versions+scripts) vs witness program = 32 B
+The Dec 7 design text (t/3338) specifies no tree-disclosure, descriptor, or
+recipient-verification standard. A recipient given only the address cannot verify
+that a usable PQC leaf naming their key is in the tree.
+
+=== 6. KEYGEN INCENTIVE TO SKIP THE PQC LEAF (measured) ===
+SHA256 throughput: 13,770,101 compressions/sec (hashlib, this VM)
+  SHRINCS keygen min (UXMSS d31 / BXMSS d5): 309,054 compressions = 22.4 ms/address; 1,000,000 addresses = 6.23 core-hours
+  SHRINCS keygen (UXMSS d255 / BXMSS d8, 256 sigs): 425,982 compressions = 30.9 ms/address; 1,000,000 addresses = 8.59 core-hours
+OpenSSL 3.0.13 P-521 keygen (incl. process spawn): 9.4 ms/key over 20 runs
+ECC-only address generation needs only the P-521 keygen (or a BIP32 public
+derivation from an xpub: zero secret-key operations). Compliant generation
+additionally needs a SHRINCS keygen per fresh PQC key, and SHRINCS has no
+public derivation: keygen inputs are a 48-byte secret seed (SHRINCS.md
+'Key Generation Inputs'), so a watch-only/xpub-only generator cannot derive
+fresh SHRINCS pks at all -- it must reuse one pk or hold a pre-generated list.
+
+=== 7. CONTRAST: Taproot key path is explicit in the output ===
+P2TR scriptPubKey commits to a tweaked pubkey Q (32 B x-only). The key-path
+spend condition is therefore verifiable from the output alone: a recipient
+checks Q against their internal key + tree root. P2MR removes the internal
+key (BIP-360: 'without committing to an internal key'), so NO spend condition
+is verifiable from the output alone. That removal is what makes the Dec 7
+design's emergency-path guarantee unverifiable where Taproot's is not.
+
+ALL ASSERTIONS PASSED
