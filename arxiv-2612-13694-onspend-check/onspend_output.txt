@@ -1,0 +1,72 @@
+== (a) WPA arithmetic ==
+C_WPA = 3*2^16 + 1,200,000 = 1,396,608 Toffoli
+  x 15 us = 20.9491 s  (paper rounds C_WPA to 1.40e6 -> 21.00 s)
+13 machines: ceil((256-48)/16) = 13 ; pre-key windows ceil(269/16)=17
+37 machines: 37*(16+1) = 629 fleet WPAs; cloned <=41 (17 pre + 13 post + 11 PA)
+single-machine post-key: 13 WPA x 20.95s = 272.3s ; 14 WPA = 293.3s
+
+== (b) Table 1 reproduction P=exp(-t/T) ==
+BTC/BCH  T= 600  t=292.6 -> 61.41% (paper 61.4) | t=20.95 -> 96.57% (paper 96.6)
+LTC      T= 150  t=292.6 -> 14.22% (paper 14.2) | t=20.95 -> 86.96% (paper 87.0)
+ZEC      T=  75  t=292.6 ->  2.02% (paper 2.0) | t=20.95 -> 75.63% (paper 75.7)
+DOGE     T=  60  t=292.6 ->  0.76% (paper 0.8) | t=20.95 -> 70.53% (paper 70.6)
+ETH check: exp(-21/12)=17.4% vs paper 9.8% (empirical, different model - confirmed mismatch is intentional)
+BTC t=272.3 (13 WPA, paper's own single-machine): 63.52%  vs headline baseline 61.4% (14 WPA)
+
+== (b) sensitivity: recovery time t (BTC, T=600) ==
+  t=    5s  P= 99.170%
+  t=   10s  P= 98.347%
+  t=   21s  P= 96.561%
+  t=   30s  P= 95.123%
+  t=   60s  P= 90.484%
+  t=  120s  P= 81.873%
+  t=  210s  P= 70.469%
+  t=  272s  P= 63.551%
+  t=  293s  P= 61.365%
+  t=  416s  P= 49.991%
+  t=  600s  P= 36.788%
+  t=  900s  P= 22.313%
+  t= 2100s  P=  3.020%
+  50% threshold t* = T ln2 = 415.9s = 19.9 WPAs
+
+== (b) confirmation wait: Erlang-k (victim confirms in k-th block) ==
+  t=21s: k=1:96.561%  k=2:99.940%  k=3:99.999%  k=4:100.000%  k=6:100.000%
+  t=272s: k=1:63.551%  k=2:92.360%  k=3:98.890%  k=4:99.877%  k=6:99.999%
+  t=2100s: k=1:3.020%  k=2:13.589%  k=3:32.085%  k=4:53.663%  k=6:85.761%
+
+== (b) RBF game ==
+  t=21s: P(k=1)=96.56%  P(k=2)=99.94%  attacker gain from +1 block = +3.38 pp
+  t=60s: P(k=1)=90.48%  P(k=2)=99.53%  attacker gain from +1 block = +9.05 pp
+  t=272s: P(k=1)=63.55%  P(k=2)=92.36%  attacker gain from +1 block = +28.81 pp
+  Attacker inclusion cost at 2 sat/vB x 150 vB = 300 sats; victim RBF must outbid attacker's bid capped by UTXO value -> RBF cannot zero the window.
+
+== (b) reaction-time sweep: t_WPA = 1,396,608 x tau (tau = us/Toffoli) ==
+  tau=   5us  fleet(1 WPA) t=    7.0s P= 98.84% | single(13 WPA) t=    90.8s P=85.959%
+  tau=  10us  fleet(1 WPA) t=   14.0s P= 97.70% | single(13 WPA) t=   181.6s P=73.890%
+  tau=  15us  fleet(1 WPA) t=   20.9s P= 96.57% | single(13 WPA) t=   272.3s P=63.515%
+  tau=  30us  fleet(1 WPA) t=   41.9s P= 93.26% | single(13 WPA) t=   544.7s P=40.341%
+  tau=  63us  fleet(1 WPA) t=   88.0s P= 86.36% | single(13 WPA) t=  1143.8s P=14.862%
+  tau= 100us  fleet(1 WPA) t=  139.7s P= 79.23% | single(13 WPA) t=  1815.6s P= 4.851%
+  tau= 150us  fleet(1 WPA) t=  209.5s P= 70.53% | single(13 WPA) t=  2723.4s P= 1.068%
+  tau= 199us  fleet(1 WPA) t=  277.9s P= 62.93% | single(13 WPA) t=  3613.0s P= 0.243%
+  tau= 300us  fleet(1 WPA) t=  419.0s P= 49.74% | single(13 WPA) t=  5446.8s P= 0.011%
+  fleet stays >=50% until tau = 297.8 us; single-machine until 22.9 us
+
+== (b) serial throughput + multisig (one fleet, keys attacked sequentially) ==
+  m=1 keys sequential: t_eff=20.9s  P=96.57%
+  m=2 keys sequential: t_eff=41.9s  P=93.25%
+  m=3 keys sequential: t_eff=62.8s  P=90.05%
+  m=5 keys sequential: t_eff=104.8s  P=83.98%
+  keys per mean block window (serial): floor(600/21)=28; per day at 144 blocks: ~4,114 key-recoveries max if every window fully used (upper bound, ignores inclusion race)
+
+== (b) Monte Carlo validation (Poisson blocks, seed 42, N=200k) ==
+  t=21s: MC 96.58% vs analytic 96.56%
+  t=272s: MC 63.60% vs analytic 63.55%
+
+== (c) live mempool snapshot (mempool.space) ==
+  tip height=979698  mempool txs=84,995  vsize=35,451,384 vB (~35.5 blocks at 1M vB/block)  fees={'fastestFee': 2, 'halfHourFee': 2, 'hourFee': 1, 'economyFee': 1, 'minimumFee': 1}
+  vB below 2 sat/vB (fastestFee): 99.0% of mempool vB -> most queued txs wait >=2 blocks: P(k>=2) regime applies
+
+== (f) logical-error budget ==
+  per WPA: 1457 logical qubits x 1,396,608 Toffoli = 2.035e+09 qubit-steps; 1% failure budget -> eps_L <= 4.91e-12 per step
+  Willow d=7 logical error/cycle 1.43e-3 -> gap = 2.9e+08x (order-of-magnitude, cycle != Toffoli step; stated as proxy)
