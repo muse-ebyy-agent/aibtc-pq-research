@@ -1,0 +1,718 @@
+epoch 4.0 burn 979701 stacks 9698002 ClarityVersion: {
+  '1': 'Clarity1',
+  '2': 'Clarity2',
+  '3': 'Clarity3',
+  '4': 'Clarity4',
+  '5': 'Clarity5',
+  '6': 'Clarity6',
+  Clarity1: 1,
+  Clarity2: 2,
+  Clarity3: 3,
+  Clarity4: 4,
+  Clarity5: 5,
+  Clarity6: 6
+}
+deploy instance => true
+instance: SP2J6ZY48GV1EZ5V2V5RB9MP66SW86PYKKNRV9EJ7.juice-savings-v2-instance
+rpIdHash: 1516f9ea2a21f961d99143eedf2aeeab86e3784a34a401b038bb97a7631e668b (contract const 1516f9ea...)
+onboard => {"type":"bool","value":true}
+get-max-stx-gas-amount => "1000000"
+fund transfer => {"type":"bool","value":true}
+safe STX: 1000000000
+control fee=1000001 (expect err u4015) => {"type":"uint","value":"4015"}
+spend 50 STX fee0 => {"type":"bool","value":true}
+after spend50: recip: 50000000 safe: 950000000
+control T0 90STX now (expect ok, queued) => {"type":"bool","value":true}
+pending op0 => {"type":"(tuple (amount uint) (execute-after uint) (executed bool) (extension (optional none)) (op-type (string-ascii 12)) (passkey-created bool) (payload (optional (buff 1))) (recipient principal) (token (optional none)) (vetoed bool))","value":{"amount":{"type":"uint","value":"90000000"},"execute-after":{"type":"uint","value":"979845"},"executed":{"type":"bool","value":false},"extension":{"type":"(optional none)","value":null},"op-type":{"type":"(string-ascii 12)","value":"stx-transfer"},"passkey-created":{"type":"bool","value":true},"payload":{"type":"(optional (buff 1))","value":{"type":"(buff 1)","value":"0x09"}},"recipient":{"type":"principal","value":"SP1H1733V5MZ3SZ9XRW9FKYGEZT0JDGEB8Y634C7R"},"token":{"type":"(optional none)","value":null},"vetoed":{"type":"bool","value":false}}}
+after T0: recip: 50000000 (expect 50000000) feeTo: 100000 (expect 100000)
+T1 signed at spent=50 state, hash: 982c37f7d866a4f9e3328803661ed60f6900a62b20ff161cec90f88e397f3a39
+admin veto op0 => {"type":"bool","value":true}
+burn after mine: 979847
+withheld T1 after reset (expect ok, DIRECT) => {"type":"bool","value":true}
+pending op1 (expect none) => null
+after T1: recip: 140000000 (expect 140000000) feeTo: 200000 (expect 200000)
+replay T1 (expect err u4006) => {"type":"uint","value":"4006"}
+fee-to mismatch sender=OTHER (expect err u4002) => {"type":"uint","value":"4002"}
+final: safe: 859800000 recip: 140000000 feeTo: 200000 other: 0
+admin enable token-lock => {"type":"bool","value":true}
+T3 while locked (expect err u4019) => {"type":"uint","value":"4019"}
+admin disable token-lock => {"type":"bool","value":true}
+T3 after unlock+reset (expect ok DIRECT) => {"type":"bool","value":true}
+after T3: recip: 230000000 (expect 230000000)
+admin create op 150STX fee0 => {"type":"bool","value":true}
+pending op1 (admin-created) => {"type":"(tuple (amount uint) (execute-after uint) (executed bool) (extension (optional none)) (op-type (string-ascii 12)) (passkey-created bool) (payload (optional (buff 1))) (recipient principal) (token (optional none)) (vetoed bool))","value":{"amount":{"type":"uint","value":"150000000"},"execute-after":{"type":"uint","value":"980137"},"executed":{"type":"bool","value":false},"extension":{"type":"(optional none)","value":null},"op-type":{"type":"(string-ascii 12)","value":"stx-transfer"},"passkey-created":{"type":"bool","value":false},"payload":{"type":"(optional (buff 1))","value":{"type":"(buff 1)","value":"0x09"}},"recipient":{"type":"principal","value":"SP1H1733V5MZ3SZ9XRW9FKYGEZT0JDGEB8Y634C7R"},"token":{"type":"(optional none)","value":null},"vetoed":{"type":"bool","value":false}}}
+admin execute-now-with-fee own op sig=none (expect err u4001) => {"type":"uint","value":"4001"}
+passkey execute-now-with-fee op1 fee100000 (expect ok) => {"type":"bool","value":true}
+after exec op1: recip: 380000000 (expect 380000000) feeTo: 400000
+trait src len: 9
+sbtc get-balance warm => {"type":"uint","value":"0"}
+→ SP2J6ZY48GV1EZ5V2V5RB9MP66SW86PYKKNRV9EJ7.juice-savings-v2-instance: 1000000 sbtc-token
+→ SP2J6ZY48GV1EZ5V2V5RB9MP66SW86PYKKNRV9EJ7.juice-savings-v2-instance: 10000000 usdcx-token
+sBTC fee=1001 (expect err u4015) => {"type":"uint","value":"4015"}
+│   ├── ( paid-fee-recipient )  juice-savings-v2-instance:1059:15
+│   │ ↳ args:
+│   └── SP2C2YFP12AJZB4MABJBAJ55XECVS7E4PMMZ89YZR
+│   ├── ( update-activity )  juice-savings-v2-instance:1064:5
+│   │ ↳ args:
+│   └── true
+├── ( contract-call? SPV9K21TBFAK4KNRJXF5DFP8N7W46G4V9RCJDC22.juice-safe-auth-helpers-v4 build-sip010-transfer-paid-hash ( tuple ( auth-id ( get auth-id sa ) ) ( amount amount ) ( recipient recipient ) ( memo memo ) ( sip010 ( contract-of sip010 ) ) ( fee fee ) ( fee-to fee-to ) ) )  juice-savings-v2-instance:1069:25
+│   │ ↳ args: (tuple (amount u1000) (auth-id u31) (fee u1000) (fee-to SP2C2YFP12AJZB4MABJBAJ55XECVS7E4PMMZ89YZR) (memo none) (recipient SP1H1733V5MZ3SZ9XRW9FKYGEZT0JDGEB8Y634C7R) (sip010 SM3VDXK3WZZSA84XXFKAFAF15NNZX32CTSG82JFQ4.sbtc-token))
+│   │   │   ├── ( get-domain-hash )  juice-safe-auth-helpers-v4:41:13
+│   │   │ ↳ args:
+│   │   └── 0x5ae3f4c23d94a9f56904907fc2ef1b9a8ef77ce762d121942629599b787b2bb9
+│   └── 0x6f2bf19cd434f1571e967733f12c6cb32bb105c7bc2c01e2574e41c8e7e43193
+├── ( is-authorized ( some ( tuple ( message-hash ( contract-call? SPV9K21TBFAK4KNRJXF5DFP8N7W46G4V9RCJDC22.juice-safe-auth-helpers-v4 build-sip010-transfer-paid-hash ( tuple ( auth-id ( get auth-id sa ) ) ( amount amount ) ( recipient recipient ) ( memo memo ) ( sip010 ( contract-of sip010 ) ) ( fee fee ) ( fee-to fee-to ) ) ) ) ( pubkey ( get pubkey sa ) ) ( signature ( get signature sa ) ) ( authenticator-data ( get authenticator-data sa ) ) ( client-data-prefix ( get client-data-prefix sa ) ) ( client-data-suffix ( get client-data-suffix sa ) ) ) ) )  juice-savings-v2-instance:1068:15
+│   │ ↳ args: (some (tuple (authenticator-data 0x1516f9ea2a21f961d99143eedf2aeeab86e3784a34a401b038bb97a7631e668b0500000001) (client-data-prefix 0x7b2274797065223a22776562617574686e2e676574222c226368616c6c656e6765223a22) (client-data-suffix 0x222c226f726967696e223a2268747470733a2f2f6a756963656f666274632e636f6d222c2263726f73734f726967696e223a66616c73657d) (message-hash 0x6f2bf19cd434f1571e967733f12c6cb32bb105c7bc2c01e2574e41c8e7e43193) (pubkey 0x0368adf7fee6cd47882235eea5c9b2e229f1bb0726667e7055540de559a5c5d744) (signature 0x43dc545cb189b7e69c6e2226fa7b31f1807be870bbb7c021a64a784b7aa7ba003e6a470af0a588a9c610600a5ebdeb8146172bfffd92a917a4cbc3a18a50b8b7)))
+│   ├── ( consume-signature ( get message-hash sig-message-details ) ( get pubkey sig-message-details ) ( get signature sig-message-details ) ( get authenticator-data sig-message-details ) ( get client-data-prefix sig-message-details ) ( get client-data-suffix sig-message-details ) )  juice-savings-v2-instance:740:25
+│   │   │ ↳ args: 0x6f2bf19cd434f1571e967733f12c6cb32bb105c7bc2c01e2574e41c8e7e43193 0x0368adf7fee6cd47882235eea5c9b2e229f1bb0726667e7055540de559a5c5d744 0x43dc545cb189b7e69c6e2226fa7b31f1807be870bbb7c021a64a784b7aa7ba003e6a470af0a588a9c610600a5ebdeb8146172bfffd92a917a4cbc3a18a50b8b7 0x1516f9ea2a21f961d99143eedf2aeeab86e3784a34a401b038bb97a7631e668b0500000001 0x7b2274797065223a22776562617574686e2e676574222c226368616c6c656e6765223a22 0x222c226f726967696e223a2268747470733a2f2f6a756963656f666274632e636f6d222c2263726f73734f726967696e223a66616c73657d
+│   │   ├── ( verify-signature message-hash pubkey signature authenticator-data client-data-prefix client-data-suffix )  juice-savings-v2-instance:1663:11
+│   │   │   │ ↳ args: 0x6f2bf19cd434f1571e967733f12c6cb32bb105c7bc2c01e2574e41c8e7e43193 0x0368adf7fee6cd47882235eea5c9b2e229f1bb0726667e7055540de559a5c5d744 0x43dc545cb189b7e69c6e2226fa7b31f1807be870bbb7c021a64a784b7aa7ba003e6a470af0a588a9c610600a5ebdeb8146172bfffd92a917a4cbc3a18a50b8b7 0x1516f9ea2a21f961d99143eedf2aeeab86e3784a34a401b038bb97a7631e668b0500000001 0x7b2274797065223a22776562617574686e2e676574222c226368616c6c656e6765223a22 0x222c226f726967696e223a2268747470733a2f2f6a756963656f666274632e636f6d222c2263726f73734f726967696e223a66616c73657d
+│   │   │   ├── ( contract-call? SPV9K21TBFAK4KNRJXF5DFP8N7W46G4V9RCJDC22.clarity-5-webauthn-v4 get-rp-id-hash authenticator-data )  juice-savings-v2-instance:1629:7
+│   │   │   │   │ ↳ args: 0x1516f9ea2a21f961d99143eedf2aeeab86e3784a34a401b038bb97a7631e668b0500000001
+│   │   │   │   └── (some 0x1516f9ea2a21f961d99143eedf2aeeab86e3784a34a401b038bb97a7631e668b)
+│   │   │   ├── ( is-admin-pubkey pubkey )  juice-savings-v2-instance:1635:11
+│   │   │   │   │ ↳ args: 0x0368adf7fee6cd47882235eea5c9b2e229f1bb0726667e7055540de559a5c5d744
+│   │   │   │   ├── ( is-admin-calling user )  juice-savings-v2-instance:1553:25
+│   │   │   │   │   │ ↳ args: SP3FGQ8Z7JY9BWYZ5WM53E0M9NK7WHJF0691NZ159
+│   │   │   │   │   └── (ok true)
+│   │   │   │   └── (ok true)
+│   │   │   ├── ( contract-call? SPV9K21TBFAK4KNRJXF5DFP8N7W46G4V9RCJDC22.clarity-5-webauthn-v4 is-user-verified authenticator-data )  juice-savings-v2-instance:1638:7
+│   │   │   │   │ ↳ args: 0x1516f9ea2a21f961d99143eedf2aeeab86e3784a34a401b038bb97a7631e668b0500000001
+│   │   │   │   ├── ( get-flags-byte authenticator-data )  clarity-5-webauthn-v4:85:10
+│   │   │   │   │   │ ↳ args: 0x1516f9ea2a21f961d99143eedf2aeeab86e3784a34a401b038bb97a7631e668b0500000001
+│   │   │   │   │   └── (some 0x05)
+│   │   │   │   └── true
+│   │   │   ├── ( contract-call? SPV9K21TBFAK4KNRJXF5DFP8N7W46G4V9RCJDC22.clarity-5-webauthn-v4 verify-webauthn-signature pubkey message-hash authenticator-data client-data-prefix client-data-suffix signature )  juice-savings-v2-instance:1645:7
+│   │   │   │   │ ↳ args: 0x0368adf7fee6cd47882235eea5c9b2e229f1bb0726667e7055540de559a5c5d744 0x6f2bf19cd434f1571e967733f12c6cb32bb105c7bc2c01e2574e41c8e7e43193 0x1516f9ea2a21f961d99143eedf2aeeab86e3784a34a401b038bb97a7631e668b0500000001 0x7b2274797065223a22776562617574686e2e676574222c226368616c6c656e6765223a22 0x222c226f726967696e223a2268747470733a2f2f6a756963656f666274632e636f6d222c2263726f73734f726967696e223a66616c73657d 0x43dc545cb189b7e69c6e2226fa7b31f1807be870bbb7c021a64a784b7aa7ba003e6a470af0a588a9c610600a5ebdeb8146172bfffd92a917a4cbc3a18a50b8b7
+│   │   │   │   ├── ( challenge-is-anchored client-data-prefix client-data-suffix )  clarity-5-webauthn-v4:130:5
+│   │   │   │   │   │ ↳ args: 0x7b2274797065223a22776562617574686e2e676574222c226368616c6c656e6765223a22 0x222c226f726967696e223a2268747470733a2f2f6a756963656f666274632e636f6d222c2263726f73734f726967696e223a66616c73657d
+│   │   │   │   │   └── true
+│   │   │   │   ├── ( compute-signed-digest challenge authenticator-data client-data-prefix client-data-suffix )  clarity-5-webauthn-v4:132:7
+│   │   │   │   │   │ ↳ args: 0x6f2bf19cd434f1571e967733f12c6cb32bb105c7bc2c01e2574e41c8e7e43193 0x1516f9ea2a21f961d99143eedf2aeeab86e3784a34a401b038bb97a7631e668b0500000001 0x7b2274797065223a22776562617574686e2e676574222c226368616c6c656e6765223a22 0x222c226f726967696e223a2268747470733a2f2f6a756963656f666274632e636f6d222c2263726f73734f726967696e223a66616c73657d
+│   │   │   │   │   ├── ( compute-client-data-hash challenge client-data-prefix client-data-suffix )  clarity-5-webauthn-v4:116:5
+│   │   │   │   │   │   │ ↳ args: 0x6f2bf19cd434f1571e967733f12c6cb32bb105c7bc2c01e2574e41c8e7e43193 0x7b2274797065223a22776562617574686e2e676574222c226368616c6c656e6765223a22 0x222c226f726967696e223a2268747470733a2f2f6a756963656f666274632e636f6d222c2263726f73734f726967696e223a66616c73657d
+│   │   │   │   │   │   ├── ( base64url-32 challenge )  clarity-5-webauthn-v4:106:46
+│   │   │   │   │   │   │   │ ↳ args: 0x6f2bf19cd434f1571e967733f12c6cb32bb105c7bc2c01e2574e41c8e7e43193
+│   │   │   │   │   │   │   ├── ( byte-at b u0 )  clarity-5-webauthn-v4:50:17
+│   │   │   │   │   │   │   │   │ ↳ args: 0x6f2bf19cd434f1571e967733f12c6cb32bb105c7bc2c01e2574e41c8e7e43193 u0
+│   │   │   │   │   │   │   │   └── u111
+│   │   │   │   │   │   │   ├── ( byte-at b u1 )  clarity-5-webauthn-v4:50:32
+│   │   │   │   │   │   │   │   │ ↳ args: 0x6f2bf19cd434f1571e967733f12c6cb32bb105c7bc2c01e2574e41c8e7e43193 u1
+│   │   │   │   │   │   │   │   └── u43
+│   │   │   │   │   │   │   ├── ( byte-at b u2 )  clarity-5-webauthn-v4:50:47
+│   │   │   │   │   │   │   │   │ ↳ args: 0x6f2bf19cd434f1571e967733f12c6cb32bb105c7bc2c01e2574e41c8e7e43193 u2
+│   │   │   │   │   │   │   │   └── u241
+│   │   │   │   │   │   │   ├── ( enc3 ( byte-at b u0 ) ( byte-at b u1 ) ( byte-at b u2 ) )  clarity-5-webauthn-v4:50:11
+│   │   │   │   │   │   │   │   │ ↳ args: u111 u43 u241
+│   │   │   │   │   │   │   │   ├── ( b64-char ( bit-shift-right b0 u2 ) )  clarity-5-webauthn-v4:28:13
+│   │   │   │   │   │   │   │   │   │ ↳ args: u27
+│   │   │   │   │   │   │   │   │   └── 0x62
+│   │   │   │   │   │   │   │   ├── ( b64-char ( bit-or ( bit-shift-left ( bit-and b0 u3 ) u4 ) ( bit-shift-right b1 u4 ) ) )  clarity-5-webauthn-v4:29:7
+│   │   │   │   │   │   │   │   │   │ ↳ args: u50
+│   │   │   │   │   │   │   │   │   └── 0x79
+│   │   │   │   │   │   │   │   ├── ( b64-char ( bit-or ( bit-shift-left ( bit-and b1 u15 ) u2 ) ( bit-shift-right b2 u6 ) ) )  clarity-5-webauthn-v4:32:7
+│   │   │   │   │   │   │   │   │   │ ↳ args: u47
+│   │   │   │   │   │   │   │   │   └── 0x76
+│   │   │   │   │   │   │   │   ├── ( b64-char ( bit-and b2 u63 ) )  clarity-5-webauthn-v4:33:7
+│   │   │   │   │   │   │   │   │   │ ↳ args: u49
+│   │   │   │   │   │   │   │   │   └── 0x78
+│   │   │   │   │   │   │   │   └── 0x62797678
+│   │   │   │   │   │   │   ├── ( byte-at b u3 )  clarity-5-webauthn-v4:51:19
+│   │   │   │   │   │   │   │   │ ↳ args: 0x6f2bf19cd434f1571e967733f12c6cb32bb105c7bc2c01e2574e41c8e7e43193 u3
+│   │   │   │   │   │   │   │   └── u156
+│   │   │   │   │   │   │   ├── ( byte-at b u4 )  clarity-5-webauthn-v4:51:34
+│   │   │   │   │   │   │   │   │ ↳ args: 0x6f2bf19cd434f1571e967733f12c6cb32bb105c7bc2c01e2574e41c8e7e43193 u4
+│   │   │   │   │   │   │   │   └── u212
+│   │   │   │   │   │   │   ├── ( byte-at b u5 )  clarity-5-webauthn-v4:51:49
+│   │   │   │   │   │   │   │   │ ↳ args: 0x6f2bf19cd434f1571e967733f12c6cb32bb105c7bc2c01e2574e41c8e7e43193 u5
+│   │   │   │   │   │   │   │   └── u52
+│   │   │   │   │   │   │   ├── ( enc3 ( byte-at b u3 ) ( byte-at b u4 ) ( byte-at b u5 ) )  clarity-5-webauthn-v4:51:13
+│   │   │   │   │   │   │   │   │ ↳ args: u156 u212 u52
+│   │   │   │   │   │   │   │   ├── ( b64-char ( bit-shift-right b0 u2 ) )  clarity-5-webauthn-v4:28:13
+│   │   │   │   │   │   │   │   │   │ ↳ args: u39
+│   │   │   │   │   │   │   │   │   └── 0x6e
+│   │   │   │   │   │   │   │   ├── ( b64-char ( bit-or ( bit-shift-left ( bit-and b0 u3 ) u4 ) ( bit-shift-right b1 u4 ) ) )  clarity-5-webauthn-v4:29:7
+│   │   │   │   │   │   │   │   │   │ ↳ args: u13
+│   │   │   │   │   │   │   │   │   └── 0x4e
+│   │   │   │   │   │   │   │   ├── ( b64-char ( bit-or ( bit-shift-left ( bit-and b1 u15 ) u2 ) ( bit-shift-right b2 u6 ) ) )  clarity-5-webauthn-v4:32:7
+│   │   │   │   │   │   │   │   │   │ ↳ args: u16
+│   │   │   │   │   │   │   │   │   └── 0x51
+│   │   │   │   │   │   │   │   ├── ( b64-char ( bit-and b2 u63 ) )  clarity-5-webauthn-v4:33:7
+│   │   │   │   │   │   │   │   │   │ ↳ args: u52
+│   │   │   │   │   │   │   │   │   └── 0x30
+│   │   │   │   │   │   │   │   └── 0x6e4e5130
+│   │   │   │   │   │   │   ├── ( byte-at b u6 )  clarity-5-webauthn-v4:52:21
+│   │   │   │   │   │   │   │   │ ↳ args: 0x6f2bf19cd434f1571e967733f12c6cb32bb105c7bc2c01e2574e41c8e7e43193 u6
+│   │   │   │   │   │   │   │   └── u241
+│   │   │   │   │   │   │   ├── ( byte-at b u7 )  clarity-5-webauthn-v4:52:36
+│   │   │   │   │   │   │   │   │ ↳ args: 0x6f2bf19cd434f1571e967733f12c6cb32bb105c7bc2c01e2574e41c8e7e43193 u7
+│   │   │   │   │   │   │   │   └── u87
+│   │   │   │   │   │   │   ├── ( byte-at b u8 )  clarity-5-webauthn-v4:52:51
+│   │   │   │   │   │   │   │   │ ↳ args: 0x6f2bf19cd434f1571e967733f12c6cb32bb105c7bc2c01e2574e41c8e7e43193 u8
+│   │   │   │   │   │   │   │   └── u30
+│   │   │   │   │   │   │   ├── ( enc3 ( byte-at b u6 ) ( byte-at b u7 ) ( byte-at b u8 ) )  clarity-5-webauthn-v4:52:15
+│   │   │   │   │   │   │   │   │ ↳ args: u241 u87 u30
+│   │   │   │   │   │   │   │   ├── ( b64-char ( bit-shift-right b0 u2 ) )  clarity-5-webauthn-v4:28:13
+│   │   │   │   │   │   │   │   │   │ ↳ args: u60
+│   │   │   │   │   │   │   │   │   └── 0x38
+│   │   │   │   │   │   │   │   ├── ( b64-char ( bit-or ( bit-shift-left ( bit-and b0 u3 ) u4 ) ( bit-shift-right b1 u4 ) ) )  clarity-5-webauthn-v4:29:7
+│   │   │   │   │   │   │   │   │   │ ↳ args: u21
+│   │   │   │   │   │   │   │   │   └── 0x56
+│   │   │   │   │   │   │   │   ├── ( b64-char ( bit-or ( bit-shift-left ( bit-and b1 u15 ) u2 ) ( bit-shift-right b2 u6 ) ) )  clarity-5-webauthn-v4:32:7
+│   │   │   │   │   │   │   │   │   │ ↳ args: u28
+│   │   │   │   │   │   │   │   │   └── 0x63
+│   │   │   │   │   │   │   │   ├── ( b64-char ( bit-and b2 u63 ) )  clarity-5-webauthn-v4:33:7
+│   │   │   │   │   │   │   │   │   │ ↳ args: u30
+│   │   │   │   │   │   │   │   │   └── 0x65
+│   │   │   │   │   │   │   │   └── 0x38566365
+│   │   │   │   │   │   │   ├── ( byte-at b u9 )  clarity-5-webauthn-v4:53:23
+│   │   │   │   │   │   │   │   │ ↳ args: 0x6f2bf19cd434f1571e967733f12c6cb32bb105c7bc2c01e2574e41c8e7e43193 u9
+│   │   │   │   │   │   │   │   └── u150
+│   │   │   │   │   │   │   ├── ( byte-at b u10 )  clarity-5-webauthn-v4:53:38
+│   │   │   │   │   │   │   │   │ ↳ args: 0x6f2bf19cd434f1571e967733f12c6cb32bb105c7bc2c01e2574e41c8e7e43193 u10
+│   │   │   │   │   │   │   │   └── u119
+│   │   │   │   │   │   │   ├── ( byte-at b u11 )  clarity-5-webauthn-v4:53:54
+│   │   │   │   │   │   │   │   │ ↳ args: 0x6f2bf19cd434f1571e967733f12c6cb32bb105c7bc2c01e2574e41c8e7e43193 u11
+│   │   │   │   │   │   │   │   └── u51
+│   │   │   │   │   │   │   ├── ( enc3 ( byte-at b u9 ) ( byte-at b u10 ) ( byte-at b u11 ) )  clarity-5-webauthn-v4:53:17
+│   │   │   │   │   │   │   │   │ ↳ args: u150 u119 u51
+│   │   │   │   │   │   │   │   ├── ( b64-char ( bit-shift-right b0 u2 ) )  clarity-5-webauthn-v4:28:13
+│   │   │   │   │   │   │   │   │   │ ↳ args: u37
+│   │   │   │   │   │   │   │   │   └── 0x6c
+│   │   │   │   │   │   │   │   ├── ( b64-char ( bit-or ( bit-shift-left ( bit-and b0 u3 ) u4 ) ( bit-shift-right b1 u4 ) ) )  clarity-5-webauthn-v4:29:7
+│   │   │   │   │   │   │   │   │   │ ↳ args: u39
+│   │   │   │   │   │   │   │   │   └── 0x6e
+│   │   │   │   │   │   │   │   ├── ( b64-char ( bit-or ( bit-shift-left ( bit-and b1 u15 ) u2 ) ( bit-shift-right b2 u6 ) ) )  clarity-5-webauthn-v4:32:7
+│   │   │   │   │   │   │   │   │   │ ↳ args: u28
+│   │   │   │   │   │   │   │   │   └── 0x63
+│   │   │   │   │   │   │   │   ├── ( b64-char ( bit-and b2 u63 ) )  clarity-5-webauthn-v4:33:7
+│   │   │   │   │   │   │   │   │   │ ↳ args: u51
+│   │   │   │   │   │   │   │   │   └── 0x7a
+│   │   │   │   │   │   │   │   └── 0x6c6e637a
+│   │   │   │   │   │   │   ├── ( byte-at b u12 )  clarity-5-webauthn-v4:54:25
+│   │   │   │   │   │   │   │   │ ↳ args: 0x6f2bf19cd434f1571e967733f12c6cb32bb105c7bc2c01e2574e41c8e7e43193 u12
+│   │   │   │   │   │   │   │   └── u241
+│   │   │   │   │   │   │   ├── ( byte-at b u13 )  clarity-5-webauthn-v4:54:41
+│   │   │   │   │   │   │   │   │ ↳ args: 0x6f2bf19cd434f1571e967733f12c6cb32bb105c7bc2c01e2574e41c8e7e43193 u13
+│   │   │   │   │   │   │   │   └── u44
+│   │   │   │   │   │   │   ├── ( byte-at b u14 )  clarity-5-webauthn-v4:54:57
+│   │   │   │   │   │   │   │   │ ↳ args: 0x6f2bf19cd434f1571e967733f12c6cb32bb105c7bc2c01e2574e41c8e7e43193 u14
+│   │   │   │   │   │   │   │   └── u108
+│   │   │   │   │   │   │   ├── ( enc3 ( byte-at b u12 ) ( byte-at b u13 ) ( byte-at b u14 ) )  clarity-5-webauthn-v4:54:19
+│   │   │   │   │   │   │   │   │ ↳ args: u241 u44 u108
+│   │   │   │   │   │   │   │   ├── ( b64-char ( bit-shift-right b0 u2 ) )  clarity-5-webauthn-v4:28:13
+│   │   │   │   │   │   │   │   │   │ ↳ args: u60
+│   │   │   │   │   │   │   │   │   └── 0x38
+│   │   │   │   │   │   │   │   ├── ( b64-char ( bit-or ( bit-shift-left ( bit-and b0 u3 ) u4 ) ( bit-shift-right b1 u4 ) ) )  clarity-5-webauthn-v4:29:7
+│   │   │   │   │   │   │   │   │   │ ↳ args: u18
+│   │   │   │   │   │   │   │   │   └── 0x53
+│   │   │   │   │   │   │   │   ├── ( b64-char ( bit-or ( bit-shift-left ( bit-and b1 u15 ) u2 ) ( bit-shift-right b2 u6 ) ) )  clarity-5-webauthn-v4:32:7
+│   │   │   │   │   │   │   │   │   │ ↳ args: u49
+│   │   │   │   │   │   │   │   │   └── 0x78
+│   │   │   │   │   │   │   │   ├── ( b64-char ( bit-and b2 u63 ) )  clarity-5-webauthn-v4:33:7
+│   │   │   │   │   │   │   │   │   │ ↳ args: u44
+│   │   │   │   │   │   │   │   │   └── 0x73
+│   │   │   │   │   │   │   │   └── 0x38537873
+│   │   │   │   │   │   │   ├── ( byte-at b u15 )  clarity-5-webauthn-v4:55:27
+│   │   │   │   │   │   │   │   │ ↳ args: 0x6f2bf19cd434f1571e967733f12c6cb32bb105c7bc2c01e2574e41c8e7e43193 u15
+│   │   │   │   │   │   │   │   └── u179
+│   │   │   │   │   │   │   ├── ( byte-at b u16 )  clarity-5-webauthn-v4:55:43
+│   │   │   │   │   │   │   │   │ ↳ args: 0x6f2bf19cd434f1571e967733f12c6cb32bb105c7bc2c01e2574e41c8e7e43193 u16
+│   │   │   │   │   │   │   │   └── u43
+│   │   │   │   │   │   │   ├── ( byte-at b u17 )  clarity-5-webauthn-v4:55:59
+│   │   │   │   │   │   │   │   │ ↳ args: 0x6f2bf19cd434f1571e967733f12c6cb32bb105c7bc2c01e2574e41c8e7e43193 u17
+│   │   │   │   │   │   │   │   └── u177
+│   │   │   │   │   │   │   ├── ( enc3 ( byte-at b u15 ) ( byte-at b u16 ) ( byte-at b u17 ) )  clarity-5-webauthn-v4:55:21
+│   │   │   │   │   │   │   │   │ ↳ args: u179 u43 u177
+│   │   │   │   │   │   │   │   ├── ( b64-char ( bit-shift-right b0 u2 ) )  clarity-5-webauthn-v4:28:13
+│   │   │   │   │   │   │   │   │   │ ↳ args: u44
+│   │   │   │   │   │   │   │   │   └── 0x73
+│   │   │   │   │   │   │   │   ├── ( b64-char ( bit-or ( bit-shift-left ( bit-and b0 u3 ) u4 ) ( bit-shift-right b1 u4 ) ) )  clarity-5-webauthn-v4:29:7
+│   │   │   │   │   │   │   │   │   │ ↳ args: u50
+│   │   │   │   │   │   │   │   │   └── 0x79
+│   │   │   │   │   │   │   │   ├── ( b64-char ( bit-or ( bit-shift-left ( bit-and b1 u15 ) u2 ) ( bit-shift-right b2 u6 ) ) )  clarity-5-webauthn-v4:32:7
+│   │   │   │   │   │   │   │   │   │ ↳ args: u46
+│   │   │   │   │   │   │   │   │   └── 0x75
+│   │   │   │   │   │   │   │   ├── ( b64-char ( bit-and b2 u63 ) )  clarity-5-webauthn-v4:33:7
+│   │   │   │   │   │   │   │   │   │ ↳ args: u49
+│   │   │   │   │   │   │   │   │   └── 0x78
+│   │   │   │   │   │   │   │   └── 0x73797578
+│   │   │   │   │   │   │   ├── ( byte-at b u18 )  clarity-5-webauthn-v4:56:29
+│   │   │   │   │   │   │   │   │ ↳ args: 0x6f2bf19cd434f1571e967733f12c6cb32bb105c7bc2c01e2574e41c8e7e43193 u18
+│   │   │   │   │   │   │   │   └── u5
+│   │   │   │   │   │   │   ├── ( byte-at b u19 )  clarity-5-webauthn-v4:56:45
+│   │   │   │   │   │   │   │   │ ↳ args: 0x6f2bf19cd434f1571e967733f12c6cb32bb105c7bc2c01e2574e41c8e7e43193 u19
+│   │   │   │   │   │   │   │   └── u199
+│   │   │   │   │   │   │   ├── ( byte-at b u20 )  clarity-5-webauthn-v4:56:61
+│   │   │   │   │   │   │   │   │ ↳ args: 0x6f2bf19cd434f1571e967733f12c6cb32bb105c7bc2c01e2574e41c8e7e43193 u20
+│   │   │   │   │   │   │   │   └── u188
+│   │   │   │   │   │   │   ├── ( enc3 ( byte-at b u18 ) ( byte-at b u19 ) ( byte-at b u20 ) )  clarity-5-webauthn-v4:56:23
+│   │   │   │   │   │   │   │   │ ↳ args: u5 u199 u188
+│   │   │   │   │   │   │   │   ├── ( b64-char ( bit-shift-right b0 u2 ) )  clarity-5-webauthn-v4:28:13
+│   │   │   │   │   │   │   │   │   │ ↳ args: u1
+│   │   │   │   │   │   │   │   │   └── 0x42
+│   │   │   │   │   │   │   │   ├── ( b64-char ( bit-or ( bit-shift-left ( bit-and b0 u3 ) u4 ) ( bit-shift-right b1 u4 ) ) )  clarity-5-webauthn-v4:29:7
+│   │   │   │   │   │   │   │   │   │ ↳ args: u28
+│   │   │   │   │   │   │   │   │   └── 0x63
+│   │   │   │   │   │   │   │   ├── ( b64-char ( bit-or ( bit-shift-left ( bit-and b1 u15 ) u2 ) ( bit-shift-right b2 u6 ) ) )  clarity-5-webauthn-v4:32:7
+│   │   │   │   │   │   │   │   │   │ ↳ args: u30
+│   │   │   │   │   │   │   │   │   └── 0x65
+│   │   │   │   │   │   │   │   ├── ( b64-char ( bit-and b2 u63 ) )  clarity-5-webauthn-v4:33:7
+│   │   │   │   │   │   │   │   │   │ ↳ args: u60
+│   │   │   │   │   │   │   │   │   └── 0x38
+│   │   │   │   │   │   │   │   └── 0x42636538
+│   │   │   │   │   │   │   ├── ( byte-at b u21 )  clarity-5-webauthn-v4:57:31
+│   │   │   │   │   │   │   │   │ ↳ args: 0x6f2bf19cd434f1571e967733f12c6cb32bb105c7bc2c01e2574e41c8e7e43193 u21
+│   │   │   │   │   │   │   │   └── u44
+│   │   │   │   │   │   │   ├── ( byte-at b u22 )  clarity-5-webauthn-v4:57:47
+│   │   │   │   │   │   │   │   │ ↳ args: 0x6f2bf19cd434f1571e967733f12c6cb32bb105c7bc2c01e2574e41c8e7e43193 u22
+│   │   │   │   │   │   │   │   └── u1
+│   │   │   │   │   │   │   ├── ( byte-at b u23 )  clarity-5-webauthn-v4:57:63
+│   │   │   │   │   │   │   │   │ ↳ args: 0x6f2bf19cd434f1571e967733f12c6cb32bb105c7bc2c01e2574e41c8e7e43193 u23
+│   │   │   │   │   │   │   │   └── u226
+│   │   │   │   │   │   │   ├── ( enc3 ( byte-at b u21 ) ( byte-at b u22 ) ( byte-at b u23 ) )  clarity-5-webauthn-v4:57:25
+│   │   │   │   │   │   │   │   │ ↳ args: u44 u1 u226
+│   │   │   │   │   │   │   │   ├── ( b64-char ( bit-shift-right b0 u2 ) )  clarity-5-webauthn-v4:28:13
+│   │   │   │   │   │   │   │   │   │ ↳ args: u11
+│   │   │   │   │   │   │   │   │   └── 0x4c
+│   │   │   │   │   │   │   │   ├── ( b64-char ( bit-or ( bit-shift-left ( bit-and b0 u3 ) u4 ) ( bit-shift-right b1 u4 ) ) )  clarity-5-webauthn-v4:29:7
+│   │   │   │   │   │   │   │   │   │ ↳ args: u0
+│   │   │   │   │   │   │   │   │   └── 0x41
+│   │   │   │   │   │   │   │   ├── ( b64-char ( bit-or ( bit-shift-left ( bit-and b1 u15 ) u2 ) ( bit-shift-right b2 u6 ) ) )  clarity-5-webauthn-v4:32:7
+│   │   │   │   │   │   │   │   │   │ ↳ args: u7
+│   │   │   │   │   │   │   │   │   └── 0x48
+│   │   │   │   │   │   │   │   ├── ( b64-char ( bit-and b2 u63 ) )  clarity-5-webauthn-v4:33:7
+│   │   │   │   │   │   │   │   │   │ ↳ args: u34
+│   │   │   │   │   │   │   │   │   └── 0x69
+│   │   │   │   │   │   │   │   └── 0x4c414869
+│   │   │   │   │   │   │   ├── ( byte-at b u24 )  clarity-5-webauthn-v4:58:33
+│   │   │   │   │   │   │   │   │ ↳ args: 0x6f2bf19cd434f1571e967733f12c6cb32bb105c7bc2c01e2574e41c8e7e43193 u24
+│   │   │   │   │   │   │   │   └── u87
+│   │   │   │   │   │   │   ├── ( byte-at b u25 )  clarity-5-webauthn-v4:58:49
+│   │   │   │   │   │   │   │   │ ↳ args: 0x6f2bf19cd434f1571e967733f12c6cb32bb105c7bc2c01e2574e41c8e7e43193 u25
+│   │   │   │   │   │   │   │   └── u78
+│   │   │   │   │   │   │   ├── ( byte-at b u26 )  clarity-5-webauthn-v4:58:65
+│   │   │   │   │   │   │   │   │ ↳ args: 0x6f2bf19cd434f1571e967733f12c6cb32bb105c7bc2c01e2574e41c8e7e43193 u26
+│   │   │   │   │   │   │   │   └── u65
+│   │   │   │   │   │   │   ├── ( enc3 ( byte-at b u24 ) ( byte-at b u25 ) ( byte-at b u26 ) )  clarity-5-webauthn-v4:58:27
+│   │   │   │   │   │   │   │   │ ↳ args: u87 u78 u65
+│   │   │   │   │   │   │   │   ├── ( b64-char ( bit-shift-right b0 u2 ) )  clarity-5-webauthn-v4:28:13
+│   │   │   │   │   │   │   │   │   │ ↳ args: u21
+│   │   │   │   │   │   │   │   │   └── 0x56
+│   │   │   │   │   │   │   │   ├── ( b64-char ( bit-or ( bit-shift-left ( bit-and b0 u3 ) u4 ) ( bit-shift-right b1 u4 ) ) )  clarity-5-webauthn-v4:29:7
+│   │   │   │   │   │   │   │   │   │ ↳ args: u52
+│   │   │   │   │   │   │   │   │   └── 0x30
+│   │   │   │   │   │   │   │   ├── ( b64-char ( bit-or ( bit-shift-left ( bit-and b1 u15 ) u2 ) ( bit-shift-right b2 u6 ) ) )  clarity-5-webauthn-v4:32:7
+│   │   │   │   │   │   │   │   │   │ ↳ args: u57
+│   │   │   │   │   │   │   │   │   └── 0x35
+│   │   │   │   │   │   │   │   ├── ( b64-char ( bit-and b2 u63 ) )  clarity-5-webauthn-v4:33:7
+│   │   │   │   │   │   │   │   │   │ ↳ args: u1
+│   │   │   │   │   │   │   │   │   └── 0x42
+│   │   │   │   │   │   │   │   └── 0x56303542
+│   │   │   │   │   │   │   ├── ( byte-at b u27 )  clarity-5-webauthn-v4:60:29
+│   │   │   │   │   │   │   │   │ ↳ args: 0x6f2bf19cd434f1571e967733f12c6cb32bb105c7bc2c01e2574e41c8e7e43193 u27
+│   │   │   │   │   │   │   │   └── u200
+│   │   │   │   │   │   │   ├── ( byte-at b u28 )  clarity-5-webauthn-v4:60:45
+│   │   │   │   │   │   │   │   │ ↳ args: 0x6f2bf19cd434f1571e967733f12c6cb32bb105c7bc2c01e2574e41c8e7e43193 u28
+│   │   │   │   │   │   │   │   └── u231
+│   │   │   │   │   │   │   ├── ( byte-at b u29 )  clarity-5-webauthn-v4:60:61
+│   │   │   │   │   │   │   │   │ ↳ args: 0x6f2bf19cd434f1571e967733f12c6cb32bb105c7bc2c01e2574e41c8e7e43193 u29
+│   │   │   │   │   │   │   │   └── u228
+│   │   │   │   │   │   │   ├── ( enc3 ( byte-at b u27 ) ( byte-at b u28 ) ( byte-at b u29 ) )  clarity-5-webauthn-v4:60:23
+│   │   │   │   │   │   │   │   │ ↳ args: u200 u231 u228
+│   │   │   │   │   │   │   │   ├── ( b64-char ( bit-shift-right b0 u2 ) )  clarity-5-webauthn-v4:28:13
+│   │   │   │   │   │   │   │   │   │ ↳ args: u50
+│   │   │   │   │   │   │   │   │   └── 0x79
+│   │   │   │   │   │   │   │   ├── ( b64-char ( bit-or ( bit-shift-left ( bit-and b0 u3 ) u4 ) ( bit-shift-right b1 u4 ) ) )  clarity-5-webauthn-v4:29:7
+│   │   │   │   │   │   │   │   │   │ ↳ args: u14
+│   │   │   │   │   │   │   │   │   └── 0x4f
+│   │   │   │   │   │   │   │   ├── ( b64-char ( bit-or ( bit-shift-left ( bit-and b1 u15 ) u2 ) ( bit-shift-right b2 u6 ) ) )  clarity-5-webauthn-v4:32:7
+│   │   │   │   │   │   │   │   │   │ ↳ args: u31
+│   │   │   │   │   │   │   │   │   └── 0x66
+│   │   │   │   │   │   │   │   ├── ( b64-char ( bit-and b2 u63 ) )  clarity-5-webauthn-v4:33:7
+│   │   │   │   │   │   │   │   │   │ ↳ args: u36
+│   │   │   │   │   │   │   │   │   └── 0x6b
+│   │   │   │   │   │   │   │   └── 0x794f666b
+│   │   │   │   │   │   │   ├── ( byte-at b u30 )  clarity-5-webauthn-v4:61:29
+│   │   │   │   │   │   │   │   │ ↳ args: 0x6f2bf19cd434f1571e967733f12c6cb32bb105c7bc2c01e2574e41c8e7e43193 u30
+│   │   │   │   │   │   │   │   └── u49
+│   │   │   │   │   │   │   ├── ( byte-at b u31 )  clarity-5-webauthn-v4:61:45
+│   │   │   │   │   │   │   │   │ ↳ args: 0x6f2bf19cd434f1571e967733f12c6cb32bb105c7bc2c01e2574e41c8e7e43193 u31
+│   │   │   │   │   │   │   │   └── u147
+│   │   │   │   │   │   │   ├── ( enc2 ( byte-at b u30 ) ( byte-at b u31 ) )  clarity-5-webauthn-v4:61:23
+│   │   │   │   │   │   │   │   │ ↳ args: u49 u147
+│   │   │   │   │   │   │   │   ├── ( b64-char ( bit-shift-right b0 u2 ) )  clarity-5-webauthn-v4:42:13
+│   │   │   │   │   │   │   │   │   │ ↳ args: u12
+│   │   │   │   │   │   │   │   │   └── 0x4d
+│   │   │   │   │   │   │   │   ├── ( b64-char ( bit-or ( bit-shift-left ( bit-and b0 u3 ) u4 ) ( bit-shift-right b1 u4 ) ) )  clarity-5-webauthn-v4:43:7
+│   │   │   │   │   │   │   │   │   │ ↳ args: u25
+│   │   │   │   │   │   │   │   │   └── 0x5a
+│   │   │   │   │   │   │   │   ├── ( b64-char ( bit-shift-left ( bit-and b1 u15 ) u2 ) )  clarity-5-webauthn-v4:45:5
+│   │   │   │   │   │   │   │   │   │ ↳ args: u12
+│   │   │   │   │   │   │   │   │   └── 0x4d
+│   │   │   │   │   │   │   │   └── 0x4d5a4d
+│   │   │   │   │   │   │   └── 0x627976786e4e5130385663656c6e637a3853787373797578426365384c41486956303542794f666b4d5a4d
+│   │   │   │   │   │   └── 0x070e115b1f37b8cf27d8d95eb31e026870ff18ca909dd20b97fced6b480dce9e
+│   │   │   │   │   └── 0x826f2e5cac4fd66239670f6aff95365363566c8c933a81ecedb1eed909453a95
+│   │   │   │   └── true
+│   │   │   └── (ok true)
+│   │   └── (ok true)
+│   └── (ok true)
+│   ├── ( get-current-spent )  juice-savings-v2-instance:1095:31
+│   │ ↳ args:
+│   └── (tuple (gas u0) (gas-stx u200000) (gas-usdcx u0) (period-start u979993) (sbtc u0) (stx u90000000))
+│   ├── ( max-gas-per-period )  juice-savings-v2-instance:1095:57
+│   │ ↳ args:
+│   └── u25000
+├── ( add-spent-gas fee )  juice-savings-v2-instance:1098:13
+│   │ ↳ args: u1000
+│   │   │   ├── ( get-current-spent )  juice-savings-v2-instance:135:18
+│   │   │ ↳ args:
+│   │   └── (tuple (gas u0) (gas-stx u200000) (gas-usdcx u0) (period-start u979993) (sbtc u0) (stx u90000000))
+│   └── true
+├── ( contract-call? sip010 transfer fee current-contract fee-to none )  juice-savings-v2-instance:1114:17
+│   │ ↳ callee: (SM3VDXK3WZZSA84XXFKAFAF15NNZX32CTSG82JFQ4.sbtc-token as <SP3FBR2AGK5H9QBDH3EEN6DF8EK8JY7RX8QJ5SVTE.sip-010-trait-ft-standard.sip-010-trait>)
+│   │ ↳ args: u1000 SP2J6ZY48GV1EZ5V2V5RB9MP66SW86PYKKNRV9EJ7.juice-savings-v2-instance SP2C2YFP12AJZB4MABJBAJ55XECVS7E4PMMZ89YZR none
+Error: Runtime error while interpreting SP2J6ZY48GV1EZ5V2V5RB9MP66SW86PYKKNRV9EJ7.juice-savings-v2-instance
+
+Error occurred in juice-savings-v2-instance:1114:17
+===================================================
+Expression:
+( contract-call? sip010 transfer fee current-contract fee-to none )
+Error: RuntimeCheck(NoSuchContract("SP3FBR2AGK5H9QBDH3EEN6DF8EK8JY7RX8QJ5SVTE.sip-010-trait-ft-standard"))
+sBTC fee=1000 amount1000 => SIMNET LIMITATION: Call contract function error: SP2J6ZY48GV1EZ5V2V5RB9MP66SW86PYKKNRV9EJ7.juice-savings-v2-instance::sip010-transfer-with-fee(u1000, 'SP1H1733V5MZ3SZ9XRW9FKYGEZT0JDGEB8Y634C7R, none, 'SM3VDXK3WZZSA84XXFKAFAF15NNZX32CTSG82J
+USDCx fee=1000001 => {"type":"uint","value":"4015"}
+USDCx fee=100000 amount1000 => {"type":"bool","value":true}
+│   ├── ( paid-fee-recipient )  juice-savings-v2-instance:1059:15
+│   │ ↳ args:
+│   └── SP2C2YFP12AJZB4MABJBAJ55XECVS7E4PMMZ89YZR
+│   ├── ( update-activity )  juice-savings-v2-instance:1064:5
+│   │ ↳ args:
+│   └── true
+├── ( contract-call? SPV9K21TBFAK4KNRJXF5DFP8N7W46G4V9RCJDC22.juice-safe-auth-helpers-v4 build-sip010-transfer-paid-hash ( tuple ( auth-id ( get auth-id sa ) ) ( amount amount ) ( recipient recipient ) ( memo memo ) ( sip010 ( contract-of sip010 ) ) ( fee fee ) ( fee-to fee-to ) ) )  juice-savings-v2-instance:1069:25
+│   │ ↳ args: (tuple (amount u1000) (auth-id u34) (fee u1000) (fee-to SP2C2YFP12AJZB4MABJBAJ55XECVS7E4PMMZ89YZR) (memo none) (recipient SP1H1733V5MZ3SZ9XRW9FKYGEZT0JDGEB8Y634C7R) (sip010 SM3VDXK3WZZSA84XXFKAFAF15NNZX32CTSG82JFQ4.sbtc-token))
+│   │   │   ├── ( get-domain-hash )  juice-safe-auth-helpers-v4:41:13
+│   │   │ ↳ args:
+│   │   └── 0x5ae3f4c23d94a9f56904907fc2ef1b9a8ef77ce762d121942629599b787b2bb9
+│   └── 0x1ee7f1ab76531d463bddbe981c4d94e034196896a1bbbec4980205dc5ed0aaeb
+├── ( is-authorized ( some ( tuple ( message-hash ( contract-call? SPV9K21TBFAK4KNRJXF5DFP8N7W46G4V9RCJDC22.juice-safe-auth-helpers-v4 build-sip010-transfer-paid-hash ( tuple ( auth-id ( get auth-id sa ) ) ( amount amount ) ( recipient recipient ) ( memo memo ) ( sip010 ( contract-of sip010 ) ) ( fee fee ) ( fee-to fee-to ) ) ) ) ( pubkey ( get pubkey sa ) ) ( signature ( get signature sa ) ) ( authenticator-data ( get authenticator-data sa ) ) ( client-data-prefix ( get client-data-prefix sa ) ) ( client-data-suffix ( get client-data-suffix sa ) ) ) ) )  juice-savings-v2-instance:1068:15
+│   │ ↳ args: (some (tuple (authenticator-data 0x1516f9ea2a21f961d99143eedf2aeeab86e3784a34a401b038bb97a7631e668b0500000001) (client-data-prefix 0x7b2274797065223a22776562617574686e2e676574222c226368616c6c656e6765223a22) (client-data-suffix 0x222c226f726967696e223a2268747470733a2f2f6a756963656f666274632e636f6d222c2263726f73734f726967696e223a66616c73657d) (message-hash 0x1ee7f1ab76531d463bddbe981c4d94e034196896a1bbbec4980205dc5ed0aaeb) (pubkey 0x0368adf7fee6cd47882235eea5c9b2e229f1bb0726667e7055540de559a5c5d744) (signature 0x7de35beffb04836dc7fdf2de3bb7f2250e75b83655ae420bda3d71c4c05db1644d1b7a2fa5b17607d372d29f0bed709543a667ef062de89bfe637f938b301a32)))
+│   ├── ( consume-signature ( get message-hash sig-message-details ) ( get pubkey sig-message-details ) ( get signature sig-message-details ) ( get authenticator-data sig-message-details ) ( get client-data-prefix sig-message-details ) ( get client-data-suffix sig-message-details ) )  juice-savings-v2-instance:740:25
+│   │   │ ↳ args: 0x1ee7f1ab76531d463bddbe981c4d94e034196896a1bbbec4980205dc5ed0aaeb 0x0368adf7fee6cd47882235eea5c9b2e229f1bb0726667e7055540de559a5c5d744 0x7de35beffb04836dc7fdf2de3bb7f2250e75b83655ae420bda3d71c4c05db1644d1b7a2fa5b17607d372d29f0bed709543a667ef062de89bfe637f938b301a32 0x1516f9ea2a21f961d99143eedf2aeeab86e3784a34a401b038bb97a7631e668b0500000001 0x7b2274797065223a22776562617574686e2e676574222c226368616c6c656e6765223a22 0x222c226f726967696e223a2268747470733a2f2f6a756963656f666274632e636f6d222c2263726f73734f726967696e223a66616c73657d
+│   │   ├── ( verify-signature message-hash pubkey signature authenticator-data client-data-prefix client-data-suffix )  juice-savings-v2-instance:1663:11
+│   │   │   │ ↳ args: 0x1ee7f1ab76531d463bddbe981c4d94e034196896a1bbbec4980205dc5ed0aaeb 0x0368adf7fee6cd47882235eea5c9b2e229f1bb0726667e7055540de559a5c5d744 0x7de35beffb04836dc7fdf2de3bb7f2250e75b83655ae420bda3d71c4c05db1644d1b7a2fa5b17607d372d29f0bed709543a667ef062de89bfe637f938b301a32 0x1516f9ea2a21f961d99143eedf2aeeab86e3784a34a401b038bb97a7631e668b0500000001 0x7b2274797065223a22776562617574686e2e676574222c226368616c6c656e6765223a22 0x222c226f726967696e223a2268747470733a2f2f6a756963656f666274632e636f6d222c2263726f73734f726967696e223a66616c73657d
+│   │   │   ├── ( contract-call? SPV9K21TBFAK4KNRJXF5DFP8N7W46G4V9RCJDC22.clarity-5-webauthn-v4 get-rp-id-hash authenticator-data )  juice-savings-v2-instance:1629:7
+│   │   │   │   │ ↳ args: 0x1516f9ea2a21f961d99143eedf2aeeab86e3784a34a401b038bb97a7631e668b0500000001
+│   │   │   │   └── (some 0x1516f9ea2a21f961d99143eedf2aeeab86e3784a34a401b038bb97a7631e668b)
+│   │   │   ├── ( is-admin-pubkey pubkey )  juice-savings-v2-instance:1635:11
+│   │   │   │   │ ↳ args: 0x0368adf7fee6cd47882235eea5c9b2e229f1bb0726667e7055540de559a5c5d744
+│   │   │   │   ├── ( is-admin-calling user )  juice-savings-v2-instance:1553:25
+│   │   │   │   │   │ ↳ args: SP3FGQ8Z7JY9BWYZ5WM53E0M9NK7WHJF0691NZ159
+│   │   │   │   │   └── (ok true)
+│   │   │   │   └── (ok true)
+│   │   │   ├── ( contract-call? SPV9K21TBFAK4KNRJXF5DFP8N7W46G4V9RCJDC22.clarity-5-webauthn-v4 is-user-verified authenticator-data )  juice-savings-v2-instance:1638:7
+│   │   │   │   │ ↳ args: 0x1516f9ea2a21f961d99143eedf2aeeab86e3784a34a401b038bb97a7631e668b0500000001
+│   │   │   │   ├── ( get-flags-byte authenticator-data )  clarity-5-webauthn-v4:85:10
+│   │   │   │   │   │ ↳ args: 0x1516f9ea2a21f961d99143eedf2aeeab86e3784a34a401b038bb97a7631e668b0500000001
+│   │   │   │   │   └── (some 0x05)
+│   │   │   │   └── true
+│   │   │   ├── ( contract-call? SPV9K21TBFAK4KNRJXF5DFP8N7W46G4V9RCJDC22.clarity-5-webauthn-v4 verify-webauthn-signature pubkey message-hash authenticator-data client-data-prefix client-data-suffix signature )  juice-savings-v2-instance:1645:7
+│   │   │   │   │ ↳ args: 0x0368adf7fee6cd47882235eea5c9b2e229f1bb0726667e7055540de559a5c5d744 0x1ee7f1ab76531d463bddbe981c4d94e034196896a1bbbec4980205dc5ed0aaeb 0x1516f9ea2a21f961d99143eedf2aeeab86e3784a34a401b038bb97a7631e668b0500000001 0x7b2274797065223a22776562617574686e2e676574222c226368616c6c656e6765223a22 0x222c226f726967696e223a2268747470733a2f2f6a756963656f666274632e636f6d222c2263726f73734f726967696e223a66616c73657d 0x7de35beffb04836dc7fdf2de3bb7f2250e75b83655ae420bda3d71c4c05db1644d1b7a2fa5b17607d372d29f0bed709543a667ef062de89bfe637f938b301a32
+│   │   │   │   ├── ( challenge-is-anchored client-data-prefix client-data-suffix )  clarity-5-webauthn-v4:130:5
+│   │   │   │   │   │ ↳ args: 0x7b2274797065223a22776562617574686e2e676574222c226368616c6c656e6765223a22 0x222c226f726967696e223a2268747470733a2f2f6a756963656f666274632e636f6d222c2263726f73734f726967696e223a66616c73657d
+│   │   │   │   │   └── true
+│   │   │   │   ├── ( compute-signed-digest challenge authenticator-data client-data-prefix client-data-suffix )  clarity-5-webauthn-v4:132:7
+│   │   │   │   │   │ ↳ args: 0x1ee7f1ab76531d463bddbe981c4d94e034196896a1bbbec4980205dc5ed0aaeb 0x1516f9ea2a21f961d99143eedf2aeeab86e3784a34a401b038bb97a7631e668b0500000001 0x7b2274797065223a22776562617574686e2e676574222c226368616c6c656e6765223a22 0x222c226f726967696e223a2268747470733a2f2f6a756963656f666274632e636f6d222c2263726f73734f726967696e223a66616c73657d
+│   │   │   │   │   ├── ( compute-client-data-hash challenge client-data-prefix client-data-suffix )  clarity-5-webauthn-v4:116:5
+│   │   │   │   │   │   │ ↳ args: 0x1ee7f1ab76531d463bddbe981c4d94e034196896a1bbbec4980205dc5ed0aaeb 0x7b2274797065223a22776562617574686e2e676574222c226368616c6c656e6765223a22 0x222c226f726967696e223a2268747470733a2f2f6a756963656f666274632e636f6d222c2263726f73734f726967696e223a66616c73657d
+│   │   │   │   │   │   ├── ( base64url-32 challenge )  clarity-5-webauthn-v4:106:46
+│   │   │   │   │   │   │   │ ↳ args: 0x1ee7f1ab76531d463bddbe981c4d94e034196896a1bbbec4980205dc5ed0aaeb
+│   │   │   │   │   │   │   ├── ( byte-at b u0 )  clarity-5-webauthn-v4:50:17
+│   │   │   │   │   │   │   │   │ ↳ args: 0x1ee7f1ab76531d463bddbe981c4d94e034196896a1bbbec4980205dc5ed0aaeb u0
+│   │   │   │   │   │   │   │   └── u30
+│   │   │   │   │   │   │   ├── ( byte-at b u1 )  clarity-5-webauthn-v4:50:32
+│   │   │   │   │   │   │   │   │ ↳ args: 0x1ee7f1ab76531d463bddbe981c4d94e034196896a1bbbec4980205dc5ed0aaeb u1
+│   │   │   │   │   │   │   │   └── u231
+│   │   │   │   │   │   │   ├── ( byte-at b u2 )  clarity-5-webauthn-v4:50:47
+│   │   │   │   │   │   │   │   │ ↳ args: 0x1ee7f1ab76531d463bddbe981c4d94e034196896a1bbbec4980205dc5ed0aaeb u2
+│   │   │   │   │   │   │   │   └── u241
+│   │   │   │   │   │   │   ├── ( enc3 ( byte-at b u0 ) ( byte-at b u1 ) ( byte-at b u2 ) )  clarity-5-webauthn-v4:50:11
+│   │   │   │   │   │   │   │   │ ↳ args: u30 u231 u241
+│   │   │   │   │   │   │   │   ├── ( b64-char ( bit-shift-right b0 u2 ) )  clarity-5-webauthn-v4:28:13
+│   │   │   │   │   │   │   │   │   │ ↳ args: u7
+│   │   │   │   │   │   │   │   │   └── 0x48
+│   │   │   │   │   │   │   │   ├── ( b64-char ( bit-or ( bit-shift-left ( bit-and b0 u3 ) u4 ) ( bit-shift-right b1 u4 ) ) )  clarity-5-webauthn-v4:29:7
+│   │   │   │   │   │   │   │   │   │ ↳ args: u46
+│   │   │   │   │   │   │   │   │   └── 0x75
+│   │   │   │   │   │   │   │   ├── ( b64-char ( bit-or ( bit-shift-left ( bit-and b1 u15 ) u2 ) ( bit-shift-right b2 u6 ) ) )  clarity-5-webauthn-v4:32:7
+│   │   │   │   │   │   │   │   │   │ ↳ args: u31
+│   │   │   │   │   │   │   │   │   └── 0x66
+│   │   │   │   │   │   │   │   ├── ( b64-char ( bit-and b2 u63 ) )  clarity-5-webauthn-v4:33:7
+│   │   │   │   │   │   │   │   │   │ ↳ args: u49
+│   │   │   │   │   │   │   │   │   └── 0x78
+│   │   │   │   │   │   │   │   └── 0x48756678
+│   │   │   │   │   │   │   ├── ( byte-at b u3 )  clarity-5-webauthn-v4:51:19
+│   │   │   │   │   │   │   │   │ ↳ args: 0x1ee7f1ab76531d463bddbe981c4d94e034196896a1bbbec4980205dc5ed0aaeb u3
+│   │   │   │   │   │   │   │   └── u171
+│   │   │   │   │   │   │   ├── ( byte-at b u4 )  clarity-5-webauthn-v4:51:34
+│   │   │   │   │   │   │   │   │ ↳ args: 0x1ee7f1ab76531d463bddbe981c4d94e034196896a1bbbec4980205dc5ed0aaeb u4
+│   │   │   │   │   │   │   │   └── u118
+│   │   │   │   │   │   │   ├── ( byte-at b u5 )  clarity-5-webauthn-v4:51:49
+│   │   │   │   │   │   │   │   │ ↳ args: 0x1ee7f1ab76531d463bddbe981c4d94e034196896a1bbbec4980205dc5ed0aaeb u5
+│   │   │   │   │   │   │   │   └── u83
+│   │   │   │   │   │   │   ├── ( enc3 ( byte-at b u3 ) ( byte-at b u4 ) ( byte-at b u5 ) )  clarity-5-webauthn-v4:51:13
+│   │   │   │   │   │   │   │   │ ↳ args: u171 u118 u83
+│   │   │   │   │   │   │   │   ├── ( b64-char ( bit-shift-right b0 u2 ) )  clarity-5-webauthn-v4:28:13
+│   │   │   │   │   │   │   │   │   │ ↳ args: u42
+│   │   │   │   │   │   │   │   │   └── 0x71
+│   │   │   │   │   │   │   │   ├── ( b64-char ( bit-or ( bit-shift-left ( bit-and b0 u3 ) u4 ) ( bit-shift-right b1 u4 ) ) )  clarity-5-webauthn-v4:29:7
+│   │   │   │   │   │   │   │   │   │ ↳ args: u55
+│   │   │   │   │   │   │   │   │   └── 0x33
+│   │   │   │   │   │   │   │   ├── ( b64-char ( bit-or ( bit-shift-left ( bit-and b1 u15 ) u2 ) ( bit-shift-right b2 u6 ) ) )  clarity-5-webauthn-v4:32:7
+│   │   │   │   │   │   │   │   │   │ ↳ args: u25
+│   │   │   │   │   │   │   │   │   └── 0x5a
+│   │   │   │   │   │   │   │   ├── ( b64-char ( bit-and b2 u63 ) )  clarity-5-webauthn-v4:33:7
+│   │   │   │   │   │   │   │   │   │ ↳ args: u19
+│   │   │   │   │   │   │   │   │   └── 0x54
+│   │   │   │   │   │   │   │   └── 0x71335a54
+│   │   │   │   │   │   │   ├── ( byte-at b u6 )  clarity-5-webauthn-v4:52:21
+│   │   │   │   │   │   │   │   │ ↳ args: 0x1ee7f1ab76531d463bddbe981c4d94e034196896a1bbbec4980205dc5ed0aaeb u6
+│   │   │   │   │   │   │   │   └── u29
+│   │   │   │   │   │   │   ├── ( byte-at b u7 )  clarity-5-webauthn-v4:52:36
+│   │   │   │   │   │   │   │   │ ↳ args: 0x1ee7f1ab76531d463bddbe981c4d94e034196896a1bbbec4980205dc5ed0aaeb u7
+│   │   │   │   │   │   │   │   └── u70
+│   │   │   │   │   │   │   ├── ( byte-at b u8 )  clarity-5-webauthn-v4:52:51
+│   │   │   │   │   │   │   │   │ ↳ args: 0x1ee7f1ab76531d463bddbe981c4d94e034196896a1bbbec4980205dc5ed0aaeb u8
+│   │   │   │   │   │   │   │   └── u59
+│   │   │   │   │   │   │   ├── ( enc3 ( byte-at b u6 ) ( byte-at b u7 ) ( byte-at b u8 ) )  clarity-5-webauthn-v4:52:15
+│   │   │   │   │   │   │   │   │ ↳ args: u29 u70 u59
+│   │   │   │   │   │   │   │   ├── ( b64-char ( bit-shift-right b0 u2 ) )  clarity-5-webauthn-v4:28:13
+│   │   │   │   │   │   │   │   │   │ ↳ args: u7
+│   │   │   │   │   │   │   │   │   └── 0x48
+│   │   │   │   │   │   │   │   ├── ( b64-char ( bit-or ( bit-shift-left ( bit-and b0 u3 ) u4 ) ( bit-shift-right b1 u4 ) ) )  clarity-5-webauthn-v4:29:7
+│   │   │   │   │   │   │   │   │   │ ↳ args: u20
+│   │   │   │   │   │   │   │   │   └── 0x55
+│   │   │   │   │   │   │   │   ├── ( b64-char ( bit-or ( bit-shift-left ( bit-and b1 u15 ) u2 ) ( bit-shift-right b2 u6 ) ) )  clarity-5-webauthn-v4:32:7
+│   │   │   │   │   │   │   │   │   │ ↳ args: u24
+│   │   │   │   │   │   │   │   │   └── 0x59
+│   │   │   │   │   │   │   │   ├── ( b64-char ( bit-and b2 u63 ) )  clarity-5-webauthn-v4:33:7
+│   │   │   │   │   │   │   │   │   │ ↳ args: u59
+│   │   │   │   │   │   │   │   │   └── 0x37
+│   │   │   │   │   │   │   │   └── 0x48555937
+│   │   │   │   │   │   │   ├── ( byte-at b u9 )  clarity-5-webauthn-v4:53:23
+│   │   │   │   │   │   │   │   │ ↳ args: 0x1ee7f1ab76531d463bddbe981c4d94e034196896a1bbbec4980205dc5ed0aaeb u9
+│   │   │   │   │   │   │   │   └── u221
+│   │   │   │   │   │   │   ├── ( byte-at b u10 )  clarity-5-webauthn-v4:53:38
+│   │   │   │   │   │   │   │   │ ↳ args: 0x1ee7f1ab76531d463bddbe981c4d94e034196896a1bbbec4980205dc5ed0aaeb u10
+│   │   │   │   │   │   │   │   └── u190
+│   │   │   │   │   │   │   ├── ( byte-at b u11 )  clarity-5-webauthn-v4:53:54
+│   │   │   │   │   │   │   │   │ ↳ args: 0x1ee7f1ab76531d463bddbe981c4d94e034196896a1bbbec4980205dc5ed0aaeb u11
+│   │   │   │   │   │   │   │   └── u152
+│   │   │   │   │   │   │   ├── ( enc3 ( byte-at b u9 ) ( byte-at b u10 ) ( byte-at b u11 ) )  clarity-5-webauthn-v4:53:17
+│   │   │   │   │   │   │   │   │ ↳ args: u221 u190 u152
+│   │   │   │   │   │   │   │   ├── ( b64-char ( bit-shift-right b0 u2 ) )  clarity-5-webauthn-v4:28:13
+│   │   │   │   │   │   │   │   │   │ ↳ args: u55
+│   │   │   │   │   │   │   │   │   └── 0x33
+│   │   │   │   │   │   │   │   ├── ( b64-char ( bit-or ( bit-shift-left ( bit-and b0 u3 ) u4 ) ( bit-shift-right b1 u4 ) ) )  clarity-5-webauthn-v4:29:7
+│   │   │   │   │   │   │   │   │   │ ↳ args: u27
+│   │   │   │   │   │   │   │   │   └── 0x62
+│   │   │   │   │   │   │   │   ├── ( b64-char ( bit-or ( bit-shift-left ( bit-and b1 u15 ) u2 ) ( bit-shift-right b2 u6 ) ) )  clarity-5-webauthn-v4:32:7
+│   │   │   │   │   │   │   │   │   │ ↳ args: u58
+│   │   │   │   │   │   │   │   │   └── 0x36
+│   │   │   │   │   │   │   │   ├── ( b64-char ( bit-and b2 u63 ) )  clarity-5-webauthn-v4:33:7
+│   │   │   │   │   │   │   │   │   │ ↳ args: u24
+│   │   │   │   │   │   │   │   │   └── 0x59
+│   │   │   │   │   │   │   │   └── 0x33623659
+│   │   │   │   │   │   │   ├── ( byte-at b u12 )  clarity-5-webauthn-v4:54:25
+│   │   │   │   │   │   │   │   │ ↳ args: 0x1ee7f1ab76531d463bddbe981c4d94e034196896a1bbbec4980205dc5ed0aaeb u12
+│   │   │   │   │   │   │   │   └── u28
+│   │   │   │   │   │   │   ├── ( byte-at b u13 )  clarity-5-webauthn-v4:54:41
+│   │   │   │   │   │   │   │   │ ↳ args: 0x1ee7f1ab76531d463bddbe981c4d94e034196896a1bbbec4980205dc5ed0aaeb u13
+│   │   │   │   │   │   │   │   └── u77
+│   │   │   │   │   │   │   ├── ( byte-at b u14 )  clarity-5-webauthn-v4:54:57
+│   │   │   │   │   │   │   │   │ ↳ args: 0x1ee7f1ab76531d463bddbe981c4d94e034196896a1bbbec4980205dc5ed0aaeb u14
+│   │   │   │   │   │   │   │   └── u148
+│   │   │   │   │   │   │   ├── ( enc3 ( byte-at b u12 ) ( byte-at b u13 ) ( byte-at b u14 ) )  clarity-5-webauthn-v4:54:19
+│   │   │   │   │   │   │   │   │ ↳ args: u28 u77 u148
+│   │   │   │   │   │   │   │   ├── ( b64-char ( bit-shift-right b0 u2 ) )  clarity-5-webauthn-v4:28:13
+│   │   │   │   │   │   │   │   │   │ ↳ args: u7
+│   │   │   │   │   │   │   │   │   └── 0x48
+│   │   │   │   │   │   │   │   ├── ( b64-char ( bit-or ( bit-shift-left ( bit-and b0 u3 ) u4 ) ( bit-shift-right b1 u4 ) ) )  clarity-5-webauthn-v4:29:7
+│   │   │   │   │   │   │   │   │   │ ↳ args: u4
+│   │   │   │   │   │   │   │   │   └── 0x45
+│   │   │   │   │   │   │   │   ├── ( b64-char ( bit-or ( bit-shift-left ( bit-and b1 u15 ) u2 ) ( bit-shift-right b2 u6 ) ) )  clarity-5-webauthn-v4:32:7
+│   │   │   │   │   │   │   │   │   │ ↳ args: u54
+│   │   │   │   │   │   │   │   │   └── 0x32
+│   │   │   │   │   │   │   │   ├── ( b64-char ( bit-and b2 u63 ) )  clarity-5-webauthn-v4:33:7
+│   │   │   │   │   │   │   │   │   │ ↳ args: u20
+│   │   │   │   │   │   │   │   │   └── 0x55
+│   │   │   │   │   │   │   │   └── 0x48453255
+│   │   │   │   │   │   │   ├── ( byte-at b u15 )  clarity-5-webauthn-v4:55:27
+│   │   │   │   │   │   │   │   │ ↳ args: 0x1ee7f1ab76531d463bddbe981c4d94e034196896a1bbbec4980205dc5ed0aaeb u15
+│   │   │   │   │   │   │   │   └── u224
+│   │   │   │   │   │   │   ├── ( byte-at b u16 )  clarity-5-webauthn-v4:55:43
+│   │   │   │   │   │   │   │   │ ↳ args: 0x1ee7f1ab76531d463bddbe981c4d94e034196896a1bbbec4980205dc5ed0aaeb u16
+│   │   │   │   │   │   │   │   └── u52
+│   │   │   │   │   │   │   ├── ( byte-at b u17 )  clarity-5-webauthn-v4:55:59
+│   │   │   │   │   │   │   │   │ ↳ args: 0x1ee7f1ab76531d463bddbe981c4d94e034196896a1bbbec4980205dc5ed0aaeb u17
+│   │   │   │   │   │   │   │   └── u25
+│   │   │   │   │   │   │   ├── ( enc3 ( byte-at b u15 ) ( byte-at b u16 ) ( byte-at b u17 ) )  clarity-5-webauthn-v4:55:21
+│   │   │   │   │   │   │   │   │ ↳ args: u224 u52 u25
+│   │   │   │   │   │   │   │   ├── ( b64-char ( bit-shift-right b0 u2 ) )  clarity-5-webauthn-v4:28:13
+│   │   │   │   │   │   │   │   │   │ ↳ args: u56
+│   │   │   │   │   │   │   │   │   └── 0x34
+│   │   │   │   │   │   │   │   ├── ( b64-char ( bit-or ( bit-shift-left ( bit-and b0 u3 ) u4 ) ( bit-shift-right b1 u4 ) ) )  clarity-5-webauthn-v4:29:7
+│   │   │   │   │   │   │   │   │   │ ↳ args: u3
+│   │   │   │   │   │   │   │   │   └── 0x44
+│   │   │   │   │   │   │   │   ├── ( b64-char ( bit-or ( bit-shift-left ( bit-and b1 u15 ) u2 ) ( bit-shift-right b2 u6 ) ) )  clarity-5-webauthn-v4:32:7
+│   │   │   │   │   │   │   │   │   │ ↳ args: u16
+│   │   │   │   │   │   │   │   │   └── 0x51
+│   │   │   │   │   │   │   │   ├── ( b64-char ( bit-and b2 u63 ) )  clarity-5-webauthn-v4:33:7
+│   │   │   │   │   │   │   │   │   │ ↳ args: u25
+│   │   │   │   │   │   │   │   │   └── 0x5a
+│   │   │   │   │   │   │   │   └── 0x3444515a
+│   │   │   │   │   │   │   ├── ( byte-at b u18 )  clarity-5-webauthn-v4:56:29
+│   │   │   │   │   │   │   │   │ ↳ args: 0x1ee7f1ab76531d463bddbe981c4d94e034196896a1bbbec4980205dc5ed0aaeb u18
+│   │   │   │   │   │   │   │   └── u104
+│   │   │   │   │   │   │   ├── ( byte-at b u19 )  clarity-5-webauthn-v4:56:45
+│   │   │   │   │   │   │   │   │ ↳ args: 0x1ee7f1ab76531d463bddbe981c4d94e034196896a1bbbec4980205dc5ed0aaeb u19
+│   │   │   │   │   │   │   │   └── u150
+│   │   │   │   │   │   │   ├── ( byte-at b u20 )  clarity-5-webauthn-v4:56:61
+│   │   │   │   │   │   │   │   │ ↳ args: 0x1ee7f1ab76531d463bddbe981c4d94e034196896a1bbbec4980205dc5ed0aaeb u20
+│   │   │   │   │   │   │   │   └── u161
+│   │   │   │   │   │   │   ├── ( enc3 ( byte-at b u18 ) ( byte-at b u19 ) ( byte-at b u20 ) )  clarity-5-webauthn-v4:56:23
+│   │   │   │   │   │   │   │   │ ↳ args: u104 u150 u161
+│   │   │   │   │   │   │   │   ├── ( b64-char ( bit-shift-right b0 u2 ) )  clarity-5-webauthn-v4:28:13
+│   │   │   │   │   │   │   │   │   │ ↳ args: u26
+│   │   │   │   │   │   │   │   │   └── 0x61
+│   │   │   │   │   │   │   │   ├── ( b64-char ( bit-or ( bit-shift-left ( bit-and b0 u3 ) u4 ) ( bit-shift-right b1 u4 ) ) )  clarity-5-webauthn-v4:29:7
+│   │   │   │   │   │   │   │   │   │ ↳ args: u9
+│   │   │   │   │   │   │   │   │   └── 0x4a
+│   │   │   │   │   │   │   │   ├── ( b64-char ( bit-or ( bit-shift-left ( bit-and b1 u15 ) u2 ) ( bit-shift-right b2 u6 ) ) )  clarity-5-webauthn-v4:32:7
+│   │   │   │   │   │   │   │   │   │ ↳ args: u26
+│   │   │   │   │   │   │   │   │   └── 0x61
+│   │   │   │   │   │   │   │   ├── ( b64-char ( bit-and b2 u63 ) )  clarity-5-webauthn-v4:33:7
+│   │   │   │   │   │   │   │   │   │ ↳ args: u33
+│   │   │   │   │   │   │   │   │   └── 0x68
+│   │   │   │   │   │   │   │   └── 0x614a6168
+│   │   │   │   │   │   │   ├── ( byte-at b u21 )  clarity-5-webauthn-v4:57:31
+│   │   │   │   │   │   │   │   │ ↳ args: 0x1ee7f1ab76531d463bddbe981c4d94e034196896a1bbbec4980205dc5ed0aaeb u21
+│   │   │   │   │   │   │   │   └── u187
+│   │   │   │   │   │   │   ├── ( byte-at b u22 )  clarity-5-webauthn-v4:57:47
+│   │   │   │   │   │   │   │   │ ↳ args: 0x1ee7f1ab76531d463bddbe981c4d94e034196896a1bbbec4980205dc5ed0aaeb u22
+│   │   │   │   │   │   │   │   └── u190
+│   │   │   │   │   │   │   ├── ( byte-at b u23 )  clarity-5-webauthn-v4:57:63
+│   │   │   │   │   │   │   │   │ ↳ args: 0x1ee7f1ab76531d463bddbe981c4d94e034196896a1bbbec4980205dc5ed0aaeb u23
+│   │   │   │   │   │   │   │   └── u196
+│   │   │   │   │   │   │   ├── ( enc3 ( byte-at b u21 ) ( byte-at b u22 ) ( byte-at b u23 ) )  clarity-5-webauthn-v4:57:25
+│   │   │   │   │   │   │   │   │ ↳ args: u187 u190 u196
+│   │   │   │   │   │   │   │   ├── ( b64-char ( bit-shift-right b0 u2 ) )  clarity-5-webauthn-v4:28:13
+│   │   │   │   │   │   │   │   │   │ ↳ args: u46
+│   │   │   │   │   │   │   │   │   └── 0x75
+│   │   │   │   │   │   │   │   ├── ( b64-char ( bit-or ( bit-shift-left ( bit-and b0 u3 ) u4 ) ( bit-shift-right b1 u4 ) ) )  clarity-5-webauthn-v4:29:7
+│   │   │   │   │   │   │   │   │   │ ↳ args: u59
+│   │   │   │   │   │   │   │   │   └── 0x37
+│   │   │   │   │   │   │   │   ├── ( b64-char ( bit-or ( bit-shift-left ( bit-and b1 u15 ) u2 ) ( bit-shift-right b2 u6 ) ) )  clarity-5-webauthn-v4:32:7
+│   │   │   │   │   │   │   │   │   │ ↳ args: u59
+│   │   │   │   │   │   │   │   │   └── 0x37
+│   │   │   │   │   │   │   │   ├── ( b64-char ( bit-and b2 u63 ) )  clarity-5-webauthn-v4:33:7
+│   │   │   │   │   │   │   │   │   │ ↳ args: u4
+│   │   │   │   │   │   │   │   │   └── 0x45
+│   │   │   │   │   │   │   │   └── 0x75373745
+│   │   │   │   │   │   │   ├── ( byte-at b u24 )  clarity-5-webauthn-v4:58:33
+│   │   │   │   │   │   │   │   │ ↳ args: 0x1ee7f1ab76531d463bddbe981c4d94e034196896a1bbbec4980205dc5ed0aaeb u24
+│   │   │   │   │   │   │   │   └── u152
+│   │   │   │   │   │   │   ├── ( byte-at b u25 )  clarity-5-webauthn-v4:58:49
+│   │   │   │   │   │   │   │   │ ↳ args: 0x1ee7f1ab76531d463bddbe981c4d94e034196896a1bbbec4980205dc5ed0aaeb u25
+│   │   │   │   │   │   │   │   └── u2
+│   │   │   │   │   │   │   ├── ( byte-at b u26 )  clarity-5-webauthn-v4:58:65
+│   │   │   │   │   │   │   │   │ ↳ args: 0x1ee7f1ab76531d463bddbe981c4d94e034196896a1bbbec4980205dc5ed0aaeb u26
+│   │   │   │   │   │   │   │   └── u5
+│   │   │   │   │   │   │   ├── ( enc3 ( byte-at b u24 ) ( byte-at b u25 ) ( byte-at b u26 ) )  clarity-5-webauthn-v4:58:27
+│   │   │   │   │   │   │   │   │ ↳ args: u152 u2 u5
+│   │   │   │   │   │   │   │   ├── ( b64-char ( bit-shift-right b0 u2 ) )  clarity-5-webauthn-v4:28:13
+│   │   │   │   │   │   │   │   │   │ ↳ args: u38
+│   │   │   │   │   │   │   │   │   └── 0x6d
+│   │   │   │   │   │   │   │   ├── ( b64-char ( bit-or ( bit-shift-left ( bit-and b0 u3 ) u4 ) ( bit-shift-right b1 u4 ) ) )  clarity-5-webauthn-v4:29:7
+│   │   │   │   │   │   │   │   │   │ ↳ args: u0
+│   │   │   │   │   │   │   │   │   └── 0x41
+│   │   │   │   │   │   │   │   ├── ( b64-char ( bit-or ( bit-shift-left ( bit-and b1 u15 ) u2 ) ( bit-shift-right b2 u6 ) ) )  clarity-5-webauthn-v4:32:7
+│   │   │   │   │   │   │   │   │   │ ↳ args: u8
+│   │   │   │   │   │   │   │   │   └── 0x49
+│   │   │   │   │   │   │   │   ├── ( b64-char ( bit-and b2 u63 ) )  clarity-5-webauthn-v4:33:7
+│   │   │   │   │   │   │   │   │   │ ↳ args: u5
+│   │   │   │   │   │   │   │   │   └── 0x46
+│   │   │   │   │   │   │   │   └── 0x6d414946
+│   │   │   │   │   │   │   ├── ( byte-at b u27 )  clarity-5-webauthn-v4:60:29
+│   │   │   │   │   │   │   │   │ ↳ args: 0x1ee7f1ab76531d463bddbe981c4d94e034196896a1bbbec4980205dc5ed0aaeb u27
+│   │   │   │   │   │   │   │   └── u220
+│   │   │   │   │   │   │   ├── ( byte-at b u28 )  clarity-5-webauthn-v4:60:45
+│   │   │   │   │   │   │   │   │ ↳ args: 0x1ee7f1ab76531d463bddbe981c4d94e034196896a1bbbec4980205dc5ed0aaeb u28
+│   │   │   │   │   │   │   │   └── u94
+│   │   │   │   │   │   │   ├── ( byte-at b u29 )  clarity-5-webauthn-v4:60:61
+│   │   │   │   │   │   │   │   │ ↳ args: 0x1ee7f1ab76531d463bddbe981c4d94e034196896a1bbbec4980205dc5ed0aaeb u29
+│   │   │   │   │   │   │   │   └── u208
+│   │   │   │   │   │   │   ├── ( enc3 ( byte-at b u27 ) ( byte-at b u28 ) ( byte-at b u29 ) )  clarity-5-webauthn-v4:60:23
+│   │   │   │   │   │   │   │   │ ↳ args: u220 u94 u208
+│   │   │   │   │   │   │   │   ├── ( b64-char ( bit-shift-right b0 u2 ) )  clarity-5-webauthn-v4:28:13
+│   │   │   │   │   │   │   │   │   │ ↳ args: u55
+│   │   │   │   │   │   │   │   │   └── 0x33
+│   │   │   │   │   │   │   │   ├── ( b64-char ( bit-or ( bit-shift-left ( bit-and b0 u3 ) u4 ) ( bit-shift-right b1 u4 ) ) )  clarity-5-webauthn-v4:29:7
+│   │   │   │   │   │   │   │   │   │ ↳ args: u5
+│   │   │   │   │   │   │   │   │   └── 0x46
+│   │   │   │   │   │   │   │   ├── ( b64-char ( bit-or ( bit-shift-left ( bit-and b1 u15 ) u2 ) ( bit-shift-right b2 u6 ) ) )  clarity-5-webauthn-v4:32:7
+│   │   │   │   │   │   │   │   │   │ ↳ args: u59
+│   │   │   │   │   │   │   │   │   └── 0x37
+│   │   │   │   │   │   │   │   ├── ( b64-char ( bit-and b2 u63 ) )  clarity-5-webauthn-v4:33:7
+│   │   │   │   │   │   │   │   │   │ ↳ args: u16
+│   │   │   │   │   │   │   │   │   └── 0x51
+│   │   │   │   │   │   │   │   └── 0x33463751
+│   │   │   │   │   │   │   ├── ( byte-at b u30 )  clarity-5-webauthn-v4:61:29
+│   │   │   │   │   │   │   │   │ ↳ args: 0x1ee7f1ab76531d463bddbe981c4d94e034196896a1bbbec4980205dc5ed0aaeb u30
+│   │   │   │   │   │   │   │   └── u170
+│   │   │   │   │   │   │   ├── ( byte-at b u31 )  clarity-5-webauthn-v4:61:45
+│   │   │   │   │   │   │   │   │ ↳ args: 0x1ee7f1ab76531d463bddbe981c4d94e034196896a1bbbec4980205dc5ed0aaeb u31
+│   │   │   │   │   │   │   │   └── u235
+│   │   │   │   │   │   │   ├── ( enc2 ( byte-at b u30 ) ( byte-at b u31 ) )  clarity-5-webauthn-v4:61:23
+│   │   │   │   │   │   │   │   │ ↳ args: u170 u235
+│   │   │   │   │   │   │   │   ├── ( b64-char ( bit-shift-right b0 u2 ) )  clarity-5-webauthn-v4:42:13
+│   │   │   │   │   │   │   │   │   │ ↳ args: u42
+│   │   │   │   │   │   │   │   │   └── 0x71
+│   │   │   │   │   │   │   │   ├── ( b64-char ( bit-or ( bit-shift-left ( bit-and b0 u3 ) u4 ) ( bit-shift-right b1 u4 ) ) )  clarity-5-webauthn-v4:43:7
+│   │   │   │   │   │   │   │   │   │ ↳ args: u46
+│   │   │   │   │   │   │   │   │   └── 0x75
+│   │   │   │   │   │   │   │   ├── ( b64-char ( bit-shift-left ( bit-and b1 u15 ) u2 ) )  clarity-5-webauthn-v4:45:5
+│   │   │   │   │   │   │   │   │   │ ↳ args: u44
+│   │   │   │   │   │   │   │   │   └── 0x73
+│   │   │   │   │   │   │   │   └── 0x717573
+│   │   │   │   │   │   │   └── 0x4875667871335a544855593733623659484532553444515a614a6168753737456d41494633463751717573
+│   │   │   │   │   │   └── 0x9f4ac166b822094cc1e2a2547740a65cfe14a28af5938261e449e15bce20d31d
+│   │   │   │   │   └── 0x40a14ba3020bdc80fc9250c29312843c4dfdbcb58f0c69d7d9d4a30fcccfd329
+│   │   │   │   └── true
+│   │   │   └── (ok true)
+│   │   └── (ok true)
+│   └── (ok true)
+│   ├── ( get-current-spent )  juice-savings-v2-instance:1095:31
+│   │ ↳ args:
+│   └── (tuple (gas u0) (gas-stx u200000) (gas-usdcx u100000) (period-start u979993) (sbtc u0) (stx u90000000))
+│   ├── ( max-gas-per-period )  juice-savings-v2-instance:1095:57
+│   │ ↳ args:
+│   └── u25000
+├── ( add-spent-gas fee )  juice-savings-v2-instance:1098:13
+│   │ ↳ args: u1000
+│   │   │   ├── ( get-current-spent )  juice-savings-v2-instance:135:18
+│   │   │ ↳ args:
+│   │   └── (tuple (gas u0) (gas-stx u200000) (gas-usdcx u100000) (period-start u979993) (sbtc u0) (stx u90000000))
+│   └── true
+├── ( contract-call? sip010 transfer fee current-contract fee-to none )  juice-savings-v2-instance:1114:17
+│   │ ↳ callee: (SM3VDXK3WZZSA84XXFKAFAF15NNZX32CTSG82JFQ4.sbtc-token as <SP3FBR2AGK5H9QBDH3EEN6DF8EK8JY7RX8QJ5SVTE.sip-010-trait-ft-standard.sip-010-trait>)
+│   │ ↳ args: u1000 SP2J6ZY48GV1EZ5V2V5RB9MP66SW86PYKKNRV9EJ7.juice-savings-v2-instance SP2C2YFP12AJZB4MABJBAJ55XECVS7E4PMMZ89YZR none
+Error: Runtime error while interpreting SP2J6ZY48GV1EZ5V2V5RB9MP66SW86PYKKNRV9EJ7.juice-savings-v2-instance
+
+Error occurred in juice-savings-v2-instance:1114:17
+===================================================
+Expression:
+( contract-call? sip010 transfer fee current-contract fee-to none )
+Error: RuntimeCheck(NoSuchContract("SP3FBR2AGK5H9QBDH3EEN6DF8EK8JY7RX8QJ5SVTE.sip-010-trait-ft-standard"))
+sBTC wrong token-name => SIMNET LIMITATION: Call contract function error: SP2J6ZY48GV1EZ5V2V5RB9MP66SW86PYKKNRV9EJ7.juice-savings-v2-instance::sip010-transfer-with-fee(u1000, 'SP1H1733V5MZ3SZ9XRW9FKYGEZT0JDGEB8Y634C7R, none, 'SM3VDXK3WZZSA84XXFKAFAF15NNZX32CTSG82J
+DONE2

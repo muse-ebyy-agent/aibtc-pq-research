@@ -1,0 +1,10 @@
+[project]
+name = "juice-audit"
+authors = []
+telemetry = false
+cache_dir = "./.cache"
+
+[contracts.counter]
+path = "contracts/counter.clar"
+clarity_version = 2
+epoch = "3.3"

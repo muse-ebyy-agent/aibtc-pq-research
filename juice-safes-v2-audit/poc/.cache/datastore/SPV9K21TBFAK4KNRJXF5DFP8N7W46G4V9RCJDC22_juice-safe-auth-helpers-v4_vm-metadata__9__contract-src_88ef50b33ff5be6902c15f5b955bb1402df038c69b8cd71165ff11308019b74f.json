@@ -1,0 +1,97 @@
+(define-constant SIP018_MSG_PREFIX 0x534950303138)
+(define-read-only (get-domain-hash)
+  (sha256 (unwrap-panic (to-consensus-buff? {
+    name: "smart-wallet-standard",
+    version: "1.0.0",
+    chain-id: chain-id,
+    wallet: contract-caller,
+  })))
+)
+(define-read-only (build-stx-transfer-paid-hash (details {
+  auth-id: uint,
+  amount: uint,
+  recipient: principal,
+  memo: (optional (buff 34)),
+  fee: uint,
+  fee-to: principal,
+}))
+  (sha256 (concat SIP018_MSG_PREFIX
+    (concat (get-domain-hash)
+      (sha256 (unwrap-panic (to-consensus-buff? {
+        topic: "stx-transfer-paid",
+        auth-id: (get auth-id details),
+        amount: (get amount details),
+        recipient: (get recipient details),
+        memo: (get memo details),
+        fee: (get fee details),
+        fee-to: (get fee-to details),
+      })))
+    )))
+)
+(define-read-only (build-sip010-transfer-paid-hash (details {
+  auth-id: uint,
+  amount: uint,
+  recipient: principal,
+  memo: (optional (buff 34)),
+  sip010: principal,
+  fee: uint,
+  fee-to: principal,
+}))
+  (sha256 (concat SIP018_MSG_PREFIX
+    (concat (get-domain-hash)
+      (sha256 (unwrap-panic (to-consensus-buff? {
+        topic: "sip010-transfer-paid",
+        auth-id: (get auth-id details),
+        amount: (get amount details),
+        recipient: (get recipient details),
+        memo: (get memo details),
+        sip010: (get sip010 details),
+        fee: (get fee details),
+        fee-to: (get fee-to details),
+      })))
+    )))
+)
+(define-read-only (build-confirm-max-stx-gas-amount-hash (details {
+  auth-id: uint,
+  amount: uint,
+}))
+  (sha256 (concat SIP018_MSG_PREFIX
+    (concat (get-domain-hash)
+      (sha256 (unwrap-panic (to-consensus-buff? {
+        topic: "confirm-max-stx-gas-amount",
+        auth-id: (get auth-id details),
+        amount: (get amount details),
+      })))
+    )))
+)
+(define-read-only (build-confirm-max-usdcx-gas-amount-hash (details {
+  auth-id: uint,
+  amount: uint,
+}))
+  (sha256 (concat SIP018_MSG_PREFIX
+    (concat (get-domain-hash)
+      (sha256 (unwrap-panic (to-consensus-buff? {
+        topic: "confirm-max-usdcx-gas-amount",
+        auth-id: (get auth-id details),
+        amount: (get amount details),
+      })))
+    )))
+)
+(define-read-only (build-execute-now-paid-hash (details {
+  auth-id: uint,
+  op-id: uint,
+  fee: uint,
+  fee-to: principal,
+}))
+  (sha256 (concat SIP018_MSG_PREFIX
+    (concat (get-domain-hash)
+      (sha256 (unwrap-panic (to-consensus-buff? {
+        topic: "execute-now-paid",
+        auth-id: (get auth-id details),
+        op-id: (get op-id details),
+        fee: (get fee details),
+        fee-to: (get fee-to details),
+      })))
+    )))
+)
+
